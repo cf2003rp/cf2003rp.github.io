@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Mind</title>
+    <link
+      href="https://fonts.googleapis.com/css2?display=swap&family=Funnel+Display:ital,wght@0,800;1,800&family=Kosugi+Maru:ital,wght@0,400;1,400&family=Orelega+One:ital,wght@0,400;1,400&family=Ojuju:ital,wght@0,800;1,800"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    <link rel="stylesheet" type="text/css" href="../StyleSheets/Mind2.css" />
+    <link rel="stylesheet" type="text/css" href="../StyleSheets/Font.css" />
+  </head>
+
+  <body>
+    <main class="mind" id="mind" aria-label="Personalidad del personaje">
+      <!-- =========================================================
+       CARA 1: LA MESA DEL ENGATUSADOR (EXTROVERTIDO / JOKER A COLOR)
+       ========================================================= -->
+      <section
+        class="escena-mental cara-publica"
+        id="version-publica"
+        aria-hidden="false"
+      >
+        <div class="lampara-vip" aria-hidden="true"></div>
+        <div class="arco-juego" aria-hidden="true">
+          <span>BLACKJACK PAYS 3 TO 2 </span>
+        </div>
+
+        <!-- JOKER A COLOR + CARTAS OSCURAS REPARTIDAS POR LA MESA -->
+        <div class="naipe-joker joker-color" aria-hidden="true">
+          <img src="../Images/joker.jpg" alt="" />
+        </div>
+
+        <div
+          class="naipe-mesa naipe-oscura naipe-as-corazones"
+          aria-hidden="true"
+        >
+          <span class="rojo">A</span><small class="rojo">♥</small>
+        </div>
+
+        <div class="naipe-dorso dorso-pub-1" aria-hidden="true"></div>
+
+        <div
+          class="naipe-mesa naipe-oscura naipe-rey-diamantes"
+          aria-hidden="true"
+        >
+          <span class="rojo">K</span><small class="rojo">♦</small>
+        </div>
+
+        <div
+          class="naipe-mesa naipe-oscura naipe-reina-corazones"
+          aria-hidden="true"
+        >
+          <span class="rojo">Q</span><small class="rojo">♥</small>
+        </div>
+
+        <div class="naipe-dorso dorso-pub-2" aria-hidden="true"></div>
+
+        <!-- Atrezo de casino: Posavasos, pilas de fichas y dados altos (6 y 5) -->
+        <div class="posavasos" aria-hidden="true"><span>VIP</span></div>
+        <div class="ficha-mesa f-pub-1" aria-hidden="true">
+          <small>500</small>
+        </div>
+        <div class="ficha-mesa f-pub-2" aria-hidden="true">
+          <small>100</small>
+        </div>
+        <div class="ficha-mesa f-pub-3" aria-hidden="true">♠</div>
+
+        <div class="dados-mesa dados-suerte" aria-hidden="true">
+          <div class="dado d6">
+            <span></span><span></span><span></span><span></span><span></span
+            ><span></span>
+          </div>
+          <div class="dado d5">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- Cubilete de cuero con la IMAGEN SECRETA incrustada (cero pistas, cero hover) -->
+        <div class="cubilete-cuero">
+          <button
+            class="imagen-secreta"
+            type="button"
+            aria-label="Detalle del cubilete"
+            tabindex="-1"
+          >
+            <img src="../Images/KitProfile.jpg" alt="" />
+          </button>
+        </div>
+
+        <!-- Retrato de mesa inclinado a la izquierda -->
+        <figure class="marco-mesa retrato-publico interactivo-frente">
+          <img
+            src="../Images/mind1.jpg"
+            alt="Retrato del personaje en su faceta pública"
+          />
+          <figcaption>⫘⫘⫘⫘⫘⫘⫘⫘⫘⫘⫘</figcaption>
+        </figure>
+
+        <!-- Titular flotante estilo placa de crupier -->
+        <header class="cabecera-mesa cab-publica">
+          <span class="sello-cara">♦ ARCHIVO 01</span>
+          <h1>Arthur's Mind</h1>
+          <p>
+            [Siempre parece saber qué necesita cada persona antes de que se lo
+            pida.]
+          </p>
+        </header>
+
+        <!-- Nota 1: Papel marfil cálido -->
+        <article class="recorte-mental recorte-pub-1 interactivo-frente">
+          <span class="sub-recorte">MIND I</span>
+          <h2>El encanto</h2>
+          <p>
+            [Escribe aquí cómo habla, cómo recibe a los demás y qué impresión
+            suele dejar en quienes lo conocen.]
+          </p>
+        </article>
+
+        <!-- Nota 2: Tarjeta burdeos de salón -->
+        <article class="recorte-mental recorte-pub-2 interactivo-frente">
+          <span class="sub-recorte">MIND II</span>
+          <h2>El trato</h2>
+          <p>
+            [Añade detalles concretos: gestos, manías, gustos o pequeñas rutinas
+            que ayuden a darle vida.]
+          </p>
+        </article>
+
+        <!-- Cita inferior -->
+        <blockquote class="cita-mesa cita-publica interactivo-frente">
+          «[Una frase característica que diría delante de los demás.]»
+        </blockquote>
+      </section>
+
+      <!-- =========================================================
+       CARA 2: LA MESA DISTORSIONADA (LADO OSCURO / JOKER NEGRO)
+       ========================================================= -->
+      <section
+        class="escena-mental cara-privada"
+        id="version-privada"
+        aria-hidden="true"
+      >
+        <div class="ecos-distorsion" aria-hidden="true">
+          <span>LA BANCA NO PIERDE</span>
+        </div>
+
+        <!-- JOKER EN BLANCO Y NEGRO + CARTAS OSCURAS TORCIDAS -->
+        <div class="naipe-dorso dorso-priv-1" aria-hidden="true"></div>
+        <div class="naipe-joker joker-negro" aria-hidden="true">
+          <img src="../Images/joker.jpg" alt="" />
+        </div>
+
+        <div class="naipe-mesa naipe-oscura naipe-as-picas" aria-hidden="true">
+          <span>A</span><small>♠</small>
+        </div>
+
+        <div
+          class="naipe-mesa naipe-oscura naipe-diez-treboles"
+          aria-hidden="true"
+        >
+          <span>10</span><small>♣</small>
+        </div>
+
+        <div class="naipe-dorso dorso-priv-2" aria-hidden="true"></div>
+
+        <!-- Fichas negras volcadas y dados en "ojos de serpiente" (1 y 1) -->
+        <div class="ficha-mesa f-priv-1" aria-hidden="true">♠</div>
+        <div class="ficha-mesa f-priv-2" aria-hidden="true">♣</div>
+
+        <div class="dados-mesa dados-malos" aria-hidden="true">
+          <div class="dado d1"><span></span></div>
+          <div class="dado d1-b"><span></span></div>
+        </div>
+
+        <!-- Mismo cubilete desplazado con la imagen oculta para regresar -->
+        <div class="cubilete-cuero cubilete-volcado">
+          <button
+            class="imagen-secreta"
+            type="button"
+            aria-label="Detalle del cubilete"
+            tabindex="-1"
+          >
+            <img src="../Images/KitProfile.jpg" alt="" />
+          </button>
+        </div>
+
+        <!-- Retrato desplazado al lado opuesto y torcido en ángulo agudo -->
+        <figure class="marco-mesa retrato-privado interactivo-frente">
+          <span class="tachon-rojo" aria-hidden="true"></span>
+          <img
+            src="../Images/mind2.jpg"
+            alt="Retrato del personaje en su faceta privada"
+          />
+          <figcaption>⫘⫘⫘⫘⫘⫘⫘⫘⫘⫘⫘</figcaption>
+        </figure>
+
+        <!-- Titular desplazado hacia la izquierda -->
+        <header class="cabecera-mesa cab-privada">
+          <span class="sello-cara">♠ ARCHIVO 02</span>
+          <h1>The other side</h1>
+          <p>[Tras la cortesía hay otra manera de entender las relaciones.]</p>
+        </header>
+
+        <!-- Nota oscura 1 -->
+        <article class="recorte-mental recorte-priv-1 interactivo-frente">
+          <span class="sub-recorte">MIND I</span>
+          <h2>El cálculo</h2>
+          <p>
+            [Describe aquí sus objetivos, qué considera importante y cómo toma
+            decisiones cuando nadie lo está mirando.]
+          </p>
+        </article>
+
+        <!-- Nota oscura 2 -->
+        <article class="recorte-mental recorte-priv-2 interactivo-frente">
+          <span class="sub-recorte">MIND II</span>
+          <h2>La trastienda</h2>
+          <p>
+            [Puedes incluir contradicciones, temores, secretos o aquello que
+            intenta mantener fuera de la vista.]
+          </p>
+        </article>
+
+        <!-- Cita privada cruzando la parte superior-izquierda -->
+        <blockquote class="cita-mesa cita-privada interactivo-frente">
+          «[Una frase o pensamiento que deje entrever su lado privado.]»
+        </blockquote>
+      </section>
+    </main>
+
+    <script src="../Scripts/Mind2.js"></script>
+  </body>
+</html>
