@@ -664,3 +664,17 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: #ffe39a;
 }
+.invert {
+  position: absolute;
+  right: 8px;
+  transform: scaleX(-1) scaleY(-1);
+  line-height: 1;
+}
+
+span.invert {
+  bottom: 8px;
+}
+
+small.invert {
+  bottom: 24px;
+}
