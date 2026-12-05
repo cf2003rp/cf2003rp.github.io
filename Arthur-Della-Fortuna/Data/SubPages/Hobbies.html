@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <title>Hobbies</title>
+    <link
+      href="https://fonts.googleapis.com/css2?display=swap&family=Funnel+Display:ital,wght@0,800;1,800&family=Kosugi+Maru:ital,wght@0,400;1,400&family=Orelega+One:ital,wght@0,400;1,400&family=Ojuju:ital,wght@0,800;1,800"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    <link rel="stylesheet" type="text/css" href="../StyleSheets/Hobbies.css" />
+    <link rel="stylesheet" type="text/css" href="../StyleSheets/Font.css" />
+  </head>
+  <body>
+    <!--main class="mind" id="mind">
+      <div class="fondo" aria-hidden="true"></div>
+      <div class="barra" aria-hidden="true"><span id="progreso"></span></div>
+
+      <header class="hero">
+        <div class="hero-contenido">
+          <div class="sobretitulo">Una visita privada</div>
+          <h1>La función<br />continúa</h1>
+          <p>
+            Sonríe como si todo fuera un juego. Habla como si conociera el
+            secreto de la suerte. Y nunca confirma quién es el dueño de la casa.
+          </p>
+          <button class="boton-bajar" id="entrar">Entrar al salón</button>
+        </div>
+      </header>
+
+      <section class="seccion" id="funcion">
+        <div class="sobretitulo">Acto I · La bienvenida</div>
+        <h2 class="titulo-seccion">Todo bajo las luces</h2>
+        <p class="introduccion">
+          Su encanto es parte de la función: una voz segura, una sonrisa
+          impecable y la sensación de que cada invitado es especial. El salón
+          parece hecho para que nadie quiera marcharse.
+        </p>
+
+        <div class="carteles">
+          <article class="cartel">
+            <small>El anfitrión</small>
+            <div>
+              <h3>Siempre atento</h3>
+              <p>
+                Recuerda nombres, celebra cada momento y hace que la velada
+                parezca personal.
+              </p>
+            </div>
+          </article>
+
+          <article class="cartel">
+            <small>La suerte</small>
+            <div>
+              <h3>Una promesa brillante</h3>
+              <p>
+                Todo reluce bajo las lámparas; nada parece tener consecuencias
+                todavía.
+              </p>
+            </div>
+          </article>
+
+          <article class="cartel">
+            <small>La casa</small>
+            <div>
+              <h3>Sin firma</h3>
+              <p>
+                El lugar tiene dueño, aunque su nombre nunca aparece en los
+                documentos.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="detras">
+          <div class="sobretitulo">Acto II · Entre bastidores</div>
+          <h2 class="titulo-seccion">La sonrisa también es un telón</h2>
+          <p>
+            Fuera del escenario, el oro pierde su brillo. Quedan registros
+            incompletos, una llave sin etiqueta y cuentas que terminan siempre
+            en el mismo despacho. Son pistas, no una confesión: quizá dirige el
+            casino; quizá solo se asegura de que la casa nunca pierda.
+          </p>
+
+          <div class="pistas">
+            <div class="pista">
+              <strong>Una llave</strong>
+              Abre una puerta privada. No lleva nombre ni número visible.
+            </div>
+            <div class="pista">
+              <strong>Un registro</strong>
+              Las últimas páginas están arrancadas; la tinta dorada no.
+            </div>
+            <div class="pista">
+              <strong>Una firma</strong>
+              La misma inicial aparece en documentos distintos.
+            </div>
+          </div>
+        </div>
+
+        <div class="coste">
+          <div class="sillas" aria-hidden="true">
+            <span>CUANDO SE APAGAN<br />LAS LUCES</span>
+          </div>
+          <div>
+            <div class="sobretitulo">Acto III · Lo que queda</div>
+            <h2 class="titulo-seccion">La casa recuerda</h2>
+            <p>
+              Para él, el salón puede ser un negocio; para algunas personas, la
+              apuesta deja de sentirse como un juego y empieza a ocupar espacio
+              en su vida. La escena no celebra esa pérdida: muestra el contraste
+              entre su prosperidad y las sillas que quedan vacías.
+            </p>
+            <p>
+              Cuando alguien pregunta quién controla el lugar, él vuelve a
+              sonreír. La música sube. La respuesta se pierde entre los
+              aplausos.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="cierre">
+        <div class="sobretitulo">Fin de la visita</div>
+        <p class="frase">«La casa siempre tiene una historia que contar.»</p>
+        <p>Y él siempre sabe cuándo cambiar de tema.</p>
+      </footer>
+    </main-->
+    <main class="hobbies-board">
+      <header class="hobbies-header">
+        <p class="hobbies-overline">ARCHIVO PERSONAL · CÍRCULO PRIVADO</p>
+        <h1>Hobbies &amp; Gustos</h1>
+      </header>
+
+      <section class="roulette-stage" aria-label="Ruleta y notas de aficiones">
+        <div class="felt-frame" aria-hidden="true"></div>
+
+        <!-- =========================================================
+         PARTE 1: RULETA CENTRAL (4 aficiones girando)
+         ========================================================= -->
+        <div class="roulette-rim" aria-hidden="true">
+          <div class="roulette-pocket-ring"></div>
+        </div>
+
+        <div class="roulette-wheel" style="--total: 4">
+          <!-- Eje central -->
+          <div class="roulette-hub">
+            <div class="hub-ring">
+              <img src="../Images/hobbiesCenter.jpg" />
+            </div>
+          </div>
+
+          <!-- SECTOR 1 -->
+          <article class="roulette-slot" style="--i: 0">
+            <div class="slot-card slot-card--ivory">
+              <span class="slot-number">01 · ♠</span>
+              <div class="slot-thumb">
+                <img src="../Images/hobby-1.jpg" alt="[Imagen afición 1]" />
+              </div>
+              <p>
+                La jardinería, le encanta cuidar plantas. Sus favoritas son las
+                carnívoras
+              </p>
+            </div>
+          </article>
+
+          <!-- SECTOR 2 -->
+          <article class="roulette-slot" style="--i: 1">
+            <div class="slot-card slot-card--burgundy">
+              <span class="slot-number">02 · ♦</span>
+              <div class="slot-thumb">
+                <img src="../Images/hobby-2.jpg" alt="[Imagen afición 3]" />
+              </div>
+              <p>
+                Disfruta de observar a otros sentir, en especial el sufrimiento
+                y el dolor. Pues es lo más cercano para comprender que es lo que
+                significa
+              </p>
+            </div>
+          </article>
+
+          <!-- SECTOR 3 -->
+          <article class="roulette-slot" style="--i: 2">
+            <div class="slot-card slot-card--dark">
+              <span class="slot-number">03 · ♣</span>
+              <div class="slot-thumb">
+                <img src="../Images/hobby-2.jpg" alt="[Imagen afición 3]" />
+              </div>
+              <p>La fotografía es otro de sus pasatiempos.</p>
+            </div>
+          </article>
+
+          <!-- SECTOR 4 -->
+          <article class="roulette-slot" style="--i: 3">
+            <div class="slot-card slot-card--ivory">
+              <span class="slot-number">04 · ♥</span>
+              <div class="slot-thumb">
+                <img src="../Images/hobby-2.jpg" alt="[Imagen afición 3]" />
+              </div>
+              <p>
+                Le encantan los juegos al punto que a veces hace de crupier el
+                mismo en el casino
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- =========================================================
+         PARTE 2: NOTAS EXTERIORES MÁS AMPLIAS (4 esquinas)
+         ========================================================= -->
+        <div class="outer-desk-items">
+          <!-- Esquina superior izquierda -->
+          <article class="desk-note desk-note--tl">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="desk-photo">
+              <img
+                src="../Images/hobby-3.jpg"
+                alt="[Objeto o rincón favorito]"
+              />
+            </div>
+            <span class="desk-tag">Ⅰ</span>
+            <h3>[POR DEFINIR]</h3>
+            <p>
+              [Espacio más amplio para describir su bebida favorita, un aroma
+              que le calma o ese pequeño placer que siempre busca al terminar la
+              noche.]
+            </p>
+          </article>
+
+          <!-- Esquina superior derecha -->
+          <article class="desk-note desk-note--tr">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <span class="desk-tag">ⅠⅠ</span>
+            <h3>PLACERES</h3>
+            <ul class="mini-list">
+              <li>✦ [Gusto cotidiano o detalle favorito 1]</li>
+              <li>✦ [Gusto cotidiano o detalle favorito 2]</li>
+              <li>✦ [Gusto cotidiano o detalle favorito 3]</li>
+              <li>✦ [Algo que evita o no soporta]</li>
+            </ul>
+          </article>
+
+          <!-- Esquina inferior izquierda -->
+          <article class="desk-note desk-note--bl">
+            <span class="paperclip" aria-hidden="true"></span>
+            <span class="desk-tag">ⅠⅠⅠ</span>
+            <h3>MANÍAS</h3>
+            <p>
+              Pese a que muchas veces se le olvida comer por un insensibilidad.
+              Cuando lo hace suele jugar con la comida y tomarse su tiempo.
+            </p>
+          </article>
+
+          <!-- Esquina inferior derecha -->
+          <article class="desk-note desk-note--br">
+            <div class="desk-photo desk-photo--side">
+              <img src="../Images/hobby-4.jpg" alt="[Detalle personal]" />
+            </div>
+            <span class="desk-tag">Ⅳ</span>
+            <h3>DISGUSTOS</h3>
+            <p>
+              [Texto sobre algún objeto que colecciona, música que escucha a
+              solas o afición que casi nadie en el casino conoce.]
+            </p>
+          </article>
+
+          <!-- Adornos sutiles -->
+          <span class="subtle-chip" aria-hidden="true">♠</span>
+          <span class="subtle-card" aria-hidden="true">A♦</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="../Scripts/Hobbies.js"></script>
+  </body>
+</html>

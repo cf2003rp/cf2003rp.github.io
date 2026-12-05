@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Description</title>
+    <link
+      href="https://fonts.googleapis.com/css2?display=swap&family=Funnel+Display:ital,wght@0,800;1,800&family=Kosugi+Maru:ital,wght@0,400;1,400&family=Orelega+One:ital,wght@0,400;1,400&family=Ojuju:ital,wght@0,800;1,800"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="../StyleSheets/Description.css"
+    />
+    <link rel="stylesheet" type="text/css" href="../StyleSheets/Font.css" />
+  </head>
+
+  <body>
+    <!--main class="description">
+      <header class="encabezado">
+        <p class="sobrelinea">ARCHIVO VISUAL · 02</p>
+        <h1>Descripción física</h1>
+        <p class="intro">Recortes, observaciones y detalles de [Nombre].</p>
+      </header>
+
+      <section class="collage" aria-label="Descripción física de [Nombre]">
+        <figure class="recorte foto-principal">
+          <img src="Data/Images/kit-retrato.png" alt="Retrato de [Nombre]" />
+          <figcaption>Retrato de referencia · [año o contexto]</figcaption>
+        </figure>
+
+        <article class="papel nota-principal">
+          <span class="sello">OBSERVACIÓN</span>
+          <h2>Primera impresión</h2>
+          <p>
+            [Escribe aquí una descripción breve de su aspecto general, su
+            presencia o lo primero que llama la atención.]
+          </p>
+        </article>
+
+        <figure class="recorte foto-detalle">
+          <img
+            src="Data/Images/kit-detalle-1.png"
+            alt="Detalle de [el cabello, los ojos u otro rasgo]"
+          />
+          <figcaption>Detalle · [rasgo]</figcaption>
+        </figure>
+
+        <article class="papel recorte-texto">
+          <span class="etiqueta">RASGOS</span>
+          <p>
+            [Describe aquí el rostro, los ojos, el cabello u otros rasgos
+            característicos. Puedes separar las ideas en frases cortas.]
+          </p>
+        </article>
+
+        <figure class="recorte foto-secundaria">
+          <img
+            src="Data/Images/kit-detalle-2.png"
+            alt="Detalle de la ropa o los accesorios de [Nombre]"
+          />
+          <figcaption>Indumentaria y detalles</figcaption>
+        </figure>
+
+        <blockquote class="nota-manuscrita">
+          “[Una frase corta que acompañe su imagen o resuma su estilo.]”
+        </blockquote>
+
+        <article class="papel nota-final">
+          <span class="etiqueta">A PRIMERA VISTA</span>
+          <p>[Un detalle curioso o algo que suele pasar desapercibido.]</p>
+        </article>
+      </section>
+    </main-->
+    <main class="description-board">
+      <header class="description-header">
+        <p class="description-overline">CASINO · ARCHIVO PRIVADO</p>
+        <h1>Ficha de personaje</h1>
+        <span class="description-stamp">ACCESO RESERVADO</span>
+      </header>
+
+      <section class="description-collage" aria-label="Expediente visual">
+        <!-- Líneas del tapete y marca de vaso -->
+        <div class="table-felt-lines" aria-hidden="true"></div>
+        <div class="drink-ring" aria-hidden="true"></div>
+
+        <!-- CARTAS POR DEBAJO DE LA FOTO PRINCIPAL -->
+        <div class="playing-card card--ace" aria-hidden="true">
+          <span class="card-corner">A<br />♠</span>
+          <span class="card-center">♠</span>
+        </div>
+        <div class="playing-card card--king" aria-hidden="true">
+          <span class="card-corner">K<br />♣</span>
+          <span class="card-center">♣</span>
+        </div>
+
+        <!-- FOTO PRINCIPAL (en el centro, rodeada y pisada por otros elementos) -->
+        <figure class="photo photo--main">
+          <span class="photo-pin" aria-hidden="true">✦</span>
+          <img src="../Images/PrincipalDescription.jpg" alt="Retrato" />
+          <figcaption>Arthur Hawthorne</figcaption>
+        </figure>
+
+        <!-- ELEMENTOS QUE PISAN POR ENCIMA A LA FOTO PRINCIPAL -->
+        <div class="classified-stamp" aria-hidden="true">
+          CONFIDENCIAL · VIP
+        </div>
+        <span class="casino-chip chip--main-overlay" aria-hidden="true"
+          >07</span
+        >
+
+        <!-- OTRAS 6 FOTOS (algunas metidas parcialmente por debajo de notas) -->
+        <figure class="photo photo--detail">
+          <span class="tape tape--top" aria-hidden="true"></span>
+          <img src="../Images/clothes.jpg" />
+          <figcaption>PICTURE · 01</figcaption>
+        </figure>
+
+        <figure class="photo photo--under-note">
+          <img src="../Images/Complexion.jpg" />
+          <figcaption>PICTURE · 05</figcaption>
+        </figure>
+
+        <figure class="photo photo--extra-left">
+          <span class="paperclip" aria-hidden="true"></span>
+          <img src="../Images/eyes.jpg" />
+          <figcaption>PICTURE · 03</figcaption>
+        </figure>
+
+        <figure class="photo photo--extra-right">
+          <span class="tape tape--top" aria-hidden="true"></span>
+          <img src="../Images/Notes.jpg" />
+          <figcaption>PICTURE · 07</figcaption>
+        </figure>
+
+        <figure class="photo photo--side">
+          <span class="tape tape--corner" aria-hidden="true"></span>
+          <img src="../Images/description.jpg" />
+          <figcaption>PICTURE · 02</figcaption>
+        </figure>
+
+        <figure class="photo photo--bottom-center">
+          <span class="tape tape--top" aria-hidden="true"></span>
+          <img src="../Images/datoDescription.jpg" />
+          <figcaption>PICTURE · 06</figcaption>
+        </figure>
+
+        <!-- TEXTOS Y NOTAS (apretados y pisando bordes de fotos) -->
+        <article class="note note--appearance">
+          <span class="note-label">PHYSICS Ⅰ</span>
+          <p>Mide 1'80m y es de complexión delgada.</p>
+        </article>
+
+        <article class="note note--clothing">
+          <span class="note-label">CLOTHES</span>
+          <p>
+            Su ropa suele variar entre prendas holgadas como camisas anchas y
+            trajes si es que está en el casino
+          </p>
+        </article>
+
+        <article class="sticky-note note--quirk">
+          <span class="sticky-title">NOTES</span>
+          <p>[-Frase-]</p>
+        </article>
+
+        <article class="news-clipping note--rumor">
+          <span class="clipping-head">PHYSICS ⅠⅠ</span>
+          <p>
+            Tiene ojos azules y el pelo rubio y ondulado. Además de una voz
+            suave con un tono calmado.
+          </p>
+        </article>
+
+        <article class="note note--presence">
+          <span class="note-label">PHYSICS ⅠⅠⅠ</span>
+          <p>
+            Es común verlo debil por falta de sangre al punto de parecer un
+            cadaver en vida
+          </p>
+        </article>
+
+        <article class="note note--story">
+          <span class="note-label">PHYSICS Ⅳ</span>
+          <p>
+            Tiene varias marcas por el cuerpo de heridas mal curadas
+            principalmente. Así como puede llegar a ser común verlo lastimado.
+          </p>
+        </article>
+
+        <!-- PAPELERÍA Y OBJETOS DE CASINO -->
+        <aside class="casino-receipt" aria-label="Registro de caja">
+          <div class="receipt-header">GRAN CASINO · CAJA 04</div>
+          <div class="receipt-row">
+            <span>MESA:</span><span>HIGH ROLLER</span>
+          </div>
+          <div class="receipt-row">
+            <span>FICHA:</span><span>#00849-B</span>
+          </div>
+          <div class="receipt-row">
+            <span>CRÉDITO:</span><span>ILIMITADO</span>
+          </div>
+          <div class="receipt-row">
+            <span>ESTADO:</span><span>VIGILADO</span>
+          </div>
+          <div class="receipt-barcode" aria-hidden="true">
+            || ||| | |||| || |
+          </div>
+        </aside>
+
+        <div class="playing-card card--queen" aria-hidden="true">
+          <span class="card-corner">Q<br />♦</span>
+          <span class="card-center">♦</span>
+        </div>
+
+        <div class="casino-die die--one" aria-hidden="true">⚄</div>
+        <div class="casino-die die--two" aria-hidden="true">⚂</div>
+
+        <span class="casino-chip chip--one" aria-hidden="true">♠</span>
+        <span class="casino-chip chip--two" aria-hidden="true">25</span>
+        <span class="casino-chip chip--three" aria-hidden="true">100</span>
+        <span class="casino-chip chip--four" aria-hidden="true">500</span>
+
+        <span class="collage-mark mark--one" aria-hidden="true"
+          >MESA PRIVADA</span
+        >
+        <span class="collage-mark mark--two" aria-hidden="true"
+          >◆ ARCHIVO ◆</span
+        >
+      </section>
+    </main>
+
+    <script src="../Scripts/Description.js"></script>
+  </body>
+</html>
