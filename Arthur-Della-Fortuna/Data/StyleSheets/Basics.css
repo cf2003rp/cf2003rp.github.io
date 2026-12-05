@@ -1,175 +1,3 @@
-/* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 1.5rem;
-  color: #f8efd8;
-  background:
-    radial-gradient(ellipse at top, #302719 0%, #15120e 55%, #0d0c0a 100%);
-  font-family: Georgia, serif;
-}
-
-.basics {
-  width: min(100%, 780px);
-  margin: 0 auto;
-  padding-bottom: 2rem;
-}
-
-.encabezado {
-  margin-bottom: 1.25rem;
-  text-align: center;
-}
-
-.sobrelinea {
-  margin: 0 0 0.4rem;
-  color: #d6a94f;
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-}
-
-.encabezado h1 {
-  margin: 0;
-  color: #ffe39a;
-  font-size: clamp(1.8rem, 5vw, 2.7rem);
-}
-
-.introduccion {
-  margin: 0.6rem 0 0;
-  color: #d8cbb0;
-  line-height: 1.6;
-}
-
-.collage {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  grid-template-rows: repeat(2, minmax(115px, 1fr));
-  gap: 0.7rem;
-  margin: 1.5rem 0;
-}
-
-.collage figure {
-  position: relative;
-  min-width: 0;
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid #b77b20;
-  border-radius: 12px;
-  background: #100e0c;
-  box-shadow: 0 6px 18px #0008;
-}
-
-.collage img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.imagen-principal {
-  grid-row: 1 / 3;
-  min-height: 250px;
-}
-
-.imagen-principal::after {
-  position: absolute;
-  inset: 35% 0 0;
-  background: linear-gradient(transparent, #100e0ce8);
-  content: "";
-}
-
-.imagen-principal figcaption {
-  position: absolute;
-  z-index: 1;
-  right: 1rem;
-  bottom: 0.8rem;
-  left: 1rem;
-  color: #ffe39a;
-  font-size: 1.25rem;
-}
-
-.datos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem;
-}
-
-.dato {
-  padding: 0.85rem 1rem;
-  border: 1px solid #76531f;
-  border-radius: 10px;
-  background: #17130edb;
-}
-
-.dato h2 {
-  margin: 0 0 0.35rem;
-  color: #d6a94f;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.dato p {
-  margin: 0;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-}
-
-.dato-destacado {
-  grid-column: 1 / -1;
-  border-color: #d6a94f;
-}
-
-@media (max-width: 480px) {
-  body {
-    padding: 1rem;
-  }
-
-  .collage {
-    grid-template-rows: repeat(2, minmax(90px, 1fr));
-  }
-
-  .imagen-principal {
-    min-height: 190px;
-  }
-
-  .datos {
-    gap: 0.5rem;
-  }
-
-  .dato {
-    padding: 0.75rem;
-  }
-}
-
-html {
-  scrollbar-width: thin;
-  scrollbar-color: #b77b20 #15120e;
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  border-left: 1px solid #76531f;
-  background: #15120e;
-}
-
-::-webkit-scrollbar-thumb {
-  border: 2px solid #15120e;
-  border-radius: 999px;
-  background: linear-gradient(180deg,
-      #ffe39a 0%,
-      #d6a94f 45%,
-      #9b641b 100%);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #ffe39a;
-}*/
-
 * {
   box-sizing: border-box;
 }
@@ -208,7 +36,6 @@ body {
   align-items: center;
 }
 
-/* Líneas curvas doradas del tapete de casino */
 .arco-tapete {
   position: absolute;
   inset: -6px -26px;
@@ -233,7 +60,6 @@ body {
   padding: 0 12px;
 }
 
-/* Dorsos de cartas con patrón de rombos burdeos asomando detrás */
 .dorso-carta {
   position: absolute;
   width: 112px;
@@ -278,7 +104,6 @@ body {
   opacity: 0.78;
 }
 
-/* Pilas de fichas de casino */
 .ficha-pila {
   position: absolute;
   width: 76px;
@@ -333,7 +158,6 @@ body {
   margin-top: 2px;
 }
 
-/* Par de dados de marfil envejecido */
 .dados-casino {
   position: absolute;
   bottom: -6px;
@@ -407,7 +231,6 @@ body {
   grid-area: 3 / 3;
 }
 
-/* NAIPE MAESTRO OSCURO (~520px de alto) */
 .naipe-maestro {
   position: relative;
   z-index: 1;
@@ -429,7 +252,6 @@ body {
   display: flex;
 }
 
-/* Índices de esquina (A♠) en dorado sobre negro */
 .indice-carta {
   position: absolute;
   z-index: 4;
@@ -467,7 +289,6 @@ body {
   color: #d6b46d;
 }
 
-/* Marco grabado interno */
 .marco-interior {
   flex: 1;
   border: 1.5px solid #d6b46d;
@@ -518,7 +339,6 @@ body {
   align-items: stretch;
 }
 
-/* Columna izquierda: Retrato principal + Abanico de 3 cartas */
 .zona-retratos {
   display: flex;
   flex-direction: column;
@@ -584,7 +404,6 @@ body {
   color: #f2d99d;
 }
 
-/* Abanico de 3 mini-cartas inferiores */
 .abanico-detalles {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -625,7 +444,6 @@ body {
   background: #120f0c;
 }
 
-/* Columna derecha: Placa + 5ª foto + Datos */
 .zona-datos {
   position: relative;
   display: flex;
@@ -646,7 +464,6 @@ body {
   z-index: 0;
 }
 
-/* Fila superior: Placa burdeos/negra + 5ª imagen */
 .fila-superior-datos {
   position: relative;
   z-index: 1;
@@ -687,7 +504,6 @@ body {
   opacity: 0.72;
 }
 
-/* 5ª foto encajada como carta Q♥ oscura */
 .carta-extra {
   position: relative;
   margin: 0;
@@ -785,7 +601,6 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* Pie con lacre burdeos, ficha y firma */
 .pie-naipe {
   position: relative;
   z-index: 1;
@@ -910,7 +725,6 @@ body {
   }
 }
 
-/* Scrollbar personalizada */
 html {
   scrollbar-width: thin;
   scrollbar-color: #d6b46d #15120f;
@@ -943,7 +757,6 @@ html {
   transform: rotate(-6deg);
 }
 
-/* 1. Contenedor principal */
 .carta-flip {
   perspective: 1000px;
   cursor: pointer;
@@ -952,12 +765,10 @@ html {
   z-index: 1;
 }
 
-/* Cuando se voltea, sube el z-index para quedar POR ENCIMA de todo */
 .carta-flip.volteada {
   z-index: 1000;
 }
 
-/* 2. Eje de giro */
 .carta-interior {
   position: relative;
   transform-style: preserve-3d;
@@ -968,14 +779,12 @@ html {
   transform: rotateY(180deg);
 }
 
-/* 3. CARA FRONTAL: Define el espacio fijo que ocupa en tu página (más compacta) */
 .cara-frente {
   position: relative;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   box-sizing: border-box;
   margin: 0;
-  /* Hacemos la primera etiqueta un poco más baja/compacta */
   padding-top: 8px !important;
   padding-bottom: 8px !important;
 }
@@ -985,26 +794,22 @@ html {
   margin-bottom: 0;
 }
 
-/* 4. CARA TRASERA: Flotante (position: absolute) para NO mover lo de alrededor */
 .cara-dorso {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  /* Mantiene exactamente el mismo ancho que la frontal */
   min-height: 100%;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   box-sizing: border-box;
   margin: 0;
   transform: rotateY(180deg);
-  /* Sombra extra para que destaque al flotar sobre otros elementos */
   box-shadow: 0 12px 28px rgba(0, 0, 0, 1);
   background: linear-gradient(135deg, rgba(110, 41, 37, 1), rgba(21, 18, 15, 1));
 
 }
 
-/* Ajuste del texto largo en el dorso */
 .texto-largo {
   font-size: 0.9em;
   line-height: 1.4;
@@ -1013,32 +818,25 @@ html {
   font-weight: normal;
 }
 
-/* 1. Asegura que el contenedor padre de los datos esté en una capa superior al pie */
 .zona-datos {
   position: relative;
   z-index: 10;
-  /* Mayor que el z-index: 1 de .pie-naipe */
 }
 
-/* 2. Opcional (aún más seguro): solo sube de capa cuando haya una carta abierta */
 .zona-datos:has(.carta-flip.volteada) {
   z-index: 9999;
 }
 
-/* 1. Evita que algún contenedor padre corte lo que sobresale hacia abajo */
 .zona-datos {
   overflow: visible !important;
   position: relative !important;
   z-index: 9999 !important;
 }
 
-/* 2. Baja el pie de naipe si no necesita estar elevado */
 .pie-naipe {
   z-index: 0 !important;
 }
 
-/* 3. Truco 3D: En algunos navegadores, transform-style: preserve-3d ignora z-index
-      si no se traslada ligeramente en el eje Z (translateZ) */
 .carta-flip.volteada .carta-interior {
   transform: rotateY(180deg) translateZ(50px);
 }
