@@ -6,7 +6,7 @@ const CHAPTERS_DATA = [
       {
         src: "../Images/cap1-sterling.jpg",
         caption: "El grito de los caídos",
-        page: 2, // Página derecha (equilibra el título de la izquierda)
+        page: 2, 
         align: "right",
         valign: "bottom",
         scaleX: 0.92,
@@ -29,7 +29,7 @@ Aquello llevó a Laurent a convertir humanos sin criterio para inflar los númer
       {
         src: "../Images/cap2-jaula.jpg",
         caption: "La jaula",
-        page: 1, // Arriba a la derecha junto al inicio del capítulo
+        page: 1, 
         align: "right",
         valign: "top",
         scaleX: 1,
@@ -38,7 +38,7 @@ Aquello llevó a Laurent a convertir humanos sin criterio para inflar los númer
       {
         src: "../Images/cap2-jardin.jpg",
         caption: "Jardín",
-        page: 3, // En el segundo pliego, izquierda abajo
+        page: 3, 
         align: "left",
         valign: "bottom",
         scaleX: 1.2,
@@ -47,7 +47,7 @@ Aquello llevó a Laurent a convertir humanos sin criterio para inflar los númer
       {
         src: "../Images/cap2-embarazo.jpg",
         caption: "Una nueva vida",
-        page: 4, // Cierre dramático del capítulo en la derecha
+        page: 4, 
         align: "right",
         valign: "bottom",
         scaleX: 1.15,
@@ -107,7 +107,7 @@ Por lo que Asteria saltó la cerca con dificultad y corrió, negándose a oír l
       {
         src: "../Images/cap3-cabana.jpg",
         caption: "Refugio en el bosque",
-        page: 1, // Página izquierda, en medio a la izquierda
+        page: 1, 
         align: "left",
         valign: "middle",
         scaleX: 1.1,
@@ -116,7 +116,7 @@ Por lo que Asteria saltó la cerca con dificultad y corrió, negándose a oír l
       {
         src: "../Images/cap3-child.jpg",
         caption: "Arthur",
-        page: 2, // Página derecha abajo
+        page: 2,
         align: "right",
         valign: "top",
         scaleX: 1,
@@ -125,7 +125,7 @@ Por lo que Asteria saltó la cerca con dificultad y corrió, negándose a oír l
       {
         src: "../Images/cap3-asteria.jpg",
         caption: "Asteria",
-        page: 4, // Página 1 arriba a la derecha
+        page: 4, 
         align: "left",
         valign: "bottom",
         scaleX: 1.8,
@@ -157,7 +157,7 @@ Durante ese tiempo Laurent, se había  visto obligado a casarse y tener un hered
       {
         src: "../Images/cap4-lecciones.jpg",
         caption: "",
-        page: 1, // Página 1 arriba a la derecha
+        page: 1, 
         align: "right",
         valign: "top",
         scaleX: 1.05,
@@ -166,7 +166,7 @@ Durante ese tiempo Laurent, se había  visto obligado a casarse y tener un hered
       {
         src: "../Images/cap4-testamento.jpg",
         caption: "Testamento",
-        page: 3, // Segundo pliego (página izquierda abajo)
+        page: 3, 
         align: "left",
         valign: "bottom",
         scaleX: 1.2,
@@ -175,7 +175,7 @@ Durante ese tiempo Laurent, se había  visto obligado a casarse y tener un hered
       {
         src: "../Images/cap4-condena.jpg",
         caption: "Condena",
-        page: 5, // Página 1 arriba a la derecha
+        page: 5, 
         align: "left",
         valign: "bottom",
         scaleX: 1.8,
@@ -184,7 +184,7 @@ Durante ese tiempo Laurent, se había  visto obligado a casarse y tener un hered
       {
         src: "../Images/cap4-muerte.jpg",
         caption: "Muerte",
-        page: 6, // Segundo pliego (página izquierda abajo)
+        page: 6,
         align: "left",
         valign: "bottom",
         scaleX: 2.05,
@@ -224,11 +224,11 @@ No conforme con ello, Seth culpó del asesinato de su padre a  Arthur y lo conde
       {
         src: "../Images/cap5-dellafortuna.jpg",
         caption: "Nuevo comienzo",
-        page: 2, // Página derecha completa
+        page: 2,
         align: "center",
         valign: "middle",
-        scaleX: 2.05, // ~245px de ancho
-        scaleY: 3.6, // ~270px de alto (ocupa casi toda la hoja derecha)
+        scaleX: 2.05, 
+        scaleY: 3.6, 
       },
     ],
     text: `Arthur no dudo en huir del clan Sterling y busco refugió en el clan Della fortuna. Al cual usando sus elocuencia y poniendo en evidencia, todos los conocimientos que había aprendido con su padre adoptivo. Entre ellos una buena administración del dinero para mantener a su decadente clan a flote. Llegó a conseguir ser adoptado por el líder.  
@@ -236,9 +236,7 @@ No conforme con ello, Seth culpó del asesinato de su padre a  Arthur y lo conde
   },
 ];
 
-/* =========================================================================
-   PAGINADOR AUTOMÁTICO (SIN SCROLLBARS, CADA CAPÍTULO EMPIEZA A LA IZQUIERDA)
-   ========================================================================= */
+
 let STORY_SPREADS = [];
 let currentSpread = 0;
 let isBookOpen = false;
@@ -298,7 +296,6 @@ function buildPhotoHTML(imageObj, boxHeight) {
     imgStyle = ' style="height:' + finalHeight + 'px;"';
   }
 
-  // Si es bottom, usamos una altura numérica exacta (nunca 100%) para bajarla sin colgar la página
   let spacerHTML = "";
   if (
     imageObj.valign === "bottom" &&
@@ -348,7 +345,6 @@ function paginateAllChapters() {
   const indexEntries = [];
 
   CHAPTERS_DATA.forEach(function (chap, cIdx) {
-    // Guardamos en qué spread empieza este capítulo (+1 porque el spread 0 será el índice)
     const startSpreadIndex = STORY_SPREADS.length + 1;
     const startPageNumber = String((startSpreadIndex - 1) * 2 + 1).padStart(
       2,
@@ -442,7 +438,6 @@ function paginateAllChapters() {
     }
   });
 
-  // Construimos el HTML del índice para la página derecha
   const indexListHTML = indexEntries
     .map(function (entry) {
       return (
@@ -475,7 +470,6 @@ function paginateAllChapters() {
     "</ul>" +
     "</div>";
 
-  // Insertamos el índice al principio (Spread 0: izquierda vacía, derecha índice)
   STORY_SPREADS.unshift({
     isIndex: true,
     leftHTML: '<div class="book-endpaper" aria-hidden="true"></div>',
@@ -508,8 +502,7 @@ function fillBoxWithTokens(
   let currentWords = [];
   let isFirstParaInBox = true;
 
-  // Para medir palabras sin que el espaciador engañe a scrollHeight,
-  // medimos la foto como un flotante normal arriba y la bajamos al final
+  
   const measureImgObj = hasImages
     ? Object.assign({}, imagesList[0], {
         valign:
@@ -570,7 +563,6 @@ function fillBoxWithTokens(
         currentWords.push(tok.value);
         idx++;
       }
-      // Aplicamos la imagen real (con valign: "bottom" si corresponde) ya con las palabras exactas
       const finalHTML = buildStateHTML(hasImages ? imagesList[0] : null);
       boxEl.innerHTML = finalHTML;
       return {
@@ -610,7 +602,6 @@ function applySpreadContent() {
     chapterTextLeft.innerHTML = item.leftHTML;
     chapterTextRight.innerHTML = item.rightHTML;
 
-    // Sin numeración en la página del índice
     pageNumLeft.textContent = "";
     pageNumRight.textContent = "";
     btnGoIndex.style.visibility = "hidden";
@@ -634,7 +625,6 @@ function applySpreadContent() {
     chapterTextLeft.innerHTML = item.leftHTML;
     chapterTextRight.innerHTML = item.rightHTML;
 
-    // Restamos 1 a currentSpread para que el índice no cuente y el Cap. 1 sea pág. 01
     const storySpreadIndex = currentSpread - 1;
     pageNumLeft.textContent = String(storySpreadIndex * 2 + 1).padStart(2, "0");
     pageNumRight.textContent = String(storySpreadIndex * 2 + 2).padStart(
@@ -674,7 +664,6 @@ function openBook() {
     bookCover.classList.add("is-hidden");
     bookCover.classList.remove("is-opening");
     bookOpen.classList.remove("is-hidden");
-    // Calculamos las páginas una vez el libro es visible y tiene dimensiones reales
     paginateAllChapters();
     currentSpread = 0;
     renderSpread("next", false);
@@ -732,7 +721,6 @@ bookSpread.addEventListener(
   },
   { passive: true },
 );
-// Recalcula las páginas si cambia el ancho de la ventana o iframe
 window.addEventListener("resize", function () {
   if (isBookOpen) {
     paginateAllChapters();
