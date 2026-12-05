@@ -49,7 +49,6 @@ body {
     display: none !important;
 }
 
-/* --- ESCENARIO DEL LIBRO --- */
 .book-stage {
     position: relative;
     display: grid;
@@ -64,9 +63,6 @@ body {
     box-shadow: inset 0 0 45px #000c;
 }
 
-/* =========================================================
-   PORTADA CERRADA DEL LIBRO
-   ========================================================= */
 .book-cover {
     position: relative;
     width: min(350px, 84%);
@@ -173,9 +169,6 @@ body {
     transform: translateY(-2px);
 }
 
-/* =========================================================
-   LIBRO ABIERTO (Vertical y estilizado)
-   ========================================================= */
 .book-open {
     width: 100%;
     max-width: 680px;
@@ -222,29 +215,12 @@ body {
     font-weight: bold;
 }
 
-/*
-.book-spread {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 14px 1fr;
-    width: 100%;
-    min-height: 465px;
-    padding: 9px;
-    border-radius: 8px;
-    background: #331715;
-    border: 2px solid #8a6b3e;
-    box-shadow: 0 16px 36px #000d;
-    perspective: 1150px;
-    transform-style: preserve-3d;
-    overflow: hidden;
-}*/
 .book-spread {
     position: relative;
     display: grid;
     grid-template-columns: 1fr 14px 1fr;
     width: 100%;
     height: 430px;
-    /* <--- CAMBIADO de min-height a height fijo para NO pasarse del iframe */
     max-height: 430px;
     padding: 8px;
     border-radius: 8px;
@@ -256,8 +232,6 @@ body {
     overflow: hidden;
 }
 
-
-/* --- ANIMACIÓN 3D VISIBLE DE HOJA PASANDO (0.65s) --- */
 .page-flip-leaf {
     position: absolute;
     top: 9px;
@@ -269,7 +243,6 @@ body {
     border: 1px solid rgba(138, 107, 62, 0.35);
 }
 
-/* Avanzar: hoja derecha se levanta y gira hacia la izquierda */
 .page-flip-leaf.flip-forward {
     right: 9px;
     transform-origin: left center;
@@ -281,7 +254,6 @@ body {
     animation: leafTurnForward 0.65s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
 }
 
-/* Retroceder: hoja izquierda se levanta y gira hacia la derecha */
 .page-flip-leaf.flip-backward {
     left: 9px;
     transform-origin: right center;
@@ -341,7 +313,6 @@ body {
     }
 }
 
-/* Hojas de papel marfil */
 .book-page {
     position: relative;
     padding: 1.1rem 1.1rem 1.25rem;
@@ -349,24 +320,11 @@ body {
     color: var(--ink);
 }
 
-/*
-.book-page--left {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border-radius: 4px 0 0 4px;
-    background: linear-gradient(90deg, var(--ivory) 86%, var(--ivory-shade) 100%);
-    box-shadow: inset 3px 0 10px rgba(0, 0, 0, 0.08);
-}
-*/
 .book-page--left {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    /* <--- CAMBIADO: alinea el texto a lo ancho */
     justify-content: flex-start;
-    /* <--- CAMBIADO: empieza arriba como una hoja real */
     border-radius: 4px 0 0 4px;
     background:
         repeating-linear-gradient(transparent 0 25px,
@@ -393,7 +351,6 @@ body {
         linear-gradient(270deg, var(--ivory) 88%, var(--ivory-shade) 100%);
 }
 
-/* Foto sujeta con cinta adhesiva */
 .taped-photo {
     position: relative;
     width: min(230px, 92%);
@@ -443,7 +400,6 @@ body {
     transform: rotate(-32deg);
 }
 
-/* Contenido manuscrito */
 .chapter-era {
     display: block;
     color: var(--burgundy);
@@ -490,7 +446,6 @@ body {
     right: 0.95rem;
 }
 
-/* --- CONTROLES INFERIORES --- */
 .book-controls {
     display: flex;
     align-items: center;
@@ -538,7 +493,6 @@ body {
     transform: scale(1.25);
 }
 
-/* --- RESPONSIVO PARA IFRAMES ESTRECHOS (< 600px) --- */
 @media (max-width: 600px) {
     .book-spread {
         grid-template-columns: 1fr;
@@ -559,7 +513,6 @@ body {
     }
 }
 
-/* Tipografía de máquina de escribir antigua para la historia */
 .chapter-text,
 .chapter-text p {
     font-family: 'Special Elite', 'Courier New', monospace;
@@ -578,32 +531,21 @@ body {
     margin-bottom: 0;
 }
 
-/* Opcional: Hace que los pies de foto y etiquetas de etapa también parezcan mecanografiados */
 .photo-caption,
 .chapter-era {
     font-family: 'Special Elite', 'Courier New', monospace;
 }
 
-/*/////////////////////////////////////////////*/
-/* Asegura que las páginas mantengan su tamaño fijo sin estirarse */
 .book-page {
     display: flex;
     flex-direction: column;
     overflow: hidden;
 }
 
-/*
-.chapter-text {
-    flex: 1;
-    overflow-y: auto;
-    scrollbar-width: thin;
-}
-*/
 .chapter-text {
     flex: 1;
     min-height: 0;
     overflow: hidden !important;
-    /* Adiós scrollbar */
     font-family: 'Special Elite', 'Courier New', monospace;
     font-size: 0.76rem;
     line-height: 1.45;
@@ -619,7 +561,6 @@ body {
     margin-bottom: 0;
 }
 
-/* Recorte de foto estilo diario incrustado entre párrafos */
 .taped-photo--inline {
     float: right;
     width: 44%;
@@ -659,13 +600,10 @@ body {
 .chapter-text {
     flex: 1;
     min-height: 0;
-    /* Obliga a respetar el alto fijo de 465px sin estirar el libro */
     overflow-y: auto;
-    /* Si sobra una línea en pantallas pequeñas, hace scroll interno suave */
     padding-right: 4px;
     font-family: 'Special Elite', 'Courier New', monospace;
     font-size: 0.78rem;
-    /* Tamaño ajustado para que quepa todo sin salirse del iframe */
     line-height: 1.48;
 }
 
@@ -678,7 +616,6 @@ body {
     margin-bottom: 0;
 }
 
-/* Foto pequeña tipo recorte de diario flotando entre párrafos */
 .taped-photo--inline {
     position: relative;
     float: right;
@@ -704,7 +641,6 @@ body {
     display: block;
 }
 
-/* Posición: Centrada (en medio o abajo) */
 .taped-photo--inline.is-center {
     float: none;
     display: block;
@@ -713,12 +649,6 @@ body {
     margin: 8px auto 10px auto;
     transform: rotate(-1deg);
 }
-
-/* Posición: Abajo (empuja la foto al fondo de la página) */
-/*.taped-photo--inline.is-bottom {
-    margin-top: 4px;
-    margin-bottom: 2px;
-}*/
 
 .taped-photo--inline.is-center {
     float: none;
