@@ -65,7 +65,6 @@ body {
   transform: rotate(-4deg);
 }
 
-/* Tablero compacto para que todo se sienta más junto y abigarrado */
 .description-collage {
   position: relative;
   width: 100%;
@@ -112,7 +111,6 @@ body {
   z-index: 1;
 }
 
-/* Al pasar el ratón, la pieza sube al frente sin importar qué la pisaba */
 .photo,
 .note,
 .sticky-note,
@@ -130,7 +128,6 @@ body {
   box-shadow: 0 18px 36px #000f;
 }
 
-/* --- FOTOS (7 en total, varias metidas debajo de textos) --- */
 .photo {
   position: absolute;
   margin: 0;
@@ -154,7 +151,6 @@ body {
   font-size: 0.55rem;
 }
 
-/* Foto principal en el medio, pisada por sello, ficha y notas laterales */
 .photo--main {
   top: 6%;
   left: 48%;
@@ -167,7 +163,6 @@ body {
   aspect-ratio: 3 / 4;
 }
 
-/* Arriba izquierda, parcialmente pisada por la nota de vestuario */
 .photo--detail {
   top: 6%;
   left: 9%;
@@ -180,7 +175,6 @@ body {
   aspect-ratio: 1;
 }
 
-/* Foto escondida parcialmente DEBAJO de la nota A Primera Vista */
 .photo--under-note {
   top: 3.5%;
   right: 17%;
@@ -193,7 +187,6 @@ body {
   aspect-ratio: 1;
 }
 
-/* Media izquierda, parcialmente pisada por Vestuario y Presencia */
 .photo--extra-left {
   top: 47%;
   left: 7%;
@@ -206,7 +199,6 @@ body {
   aspect-ratio: 4 / 3;
 }
 
-/* Media derecha, mordiendo el borde de la foto principal y pisada por A Primera Vista */
 .photo--extra-right {
   top: 29%;
   right: 11%;
@@ -219,7 +211,6 @@ body {
   aspect-ratio: 4 / 3;
 }
 
-/* Abajo derecha, parcialmente debajo de Historial en Sala */
 .photo--side {
   right: 7%;
   bottom: 22%;
@@ -232,7 +223,6 @@ body {
   aspect-ratio: 1;
 }
 
-/* Foto central inferior entre notas */
 .photo--bottom-center {
   bottom: 6%;
   left: 36%;
@@ -245,7 +235,6 @@ body {
   aspect-ratio: 4 / 3;
 }
 
-/* Chincheta, cinta y clip */
 .photo-pin {
   position: absolute;
   z-index: 8;
@@ -297,7 +286,6 @@ body {
   transform: rotate(-8deg);
 }
 
-/* --- TEXTOS Y NOTAS (apretados y pisando esquinas de las fotos) --- */
 .note {
   position: absolute;
   width: 26%;
@@ -314,7 +302,6 @@ body {
   font: 0.77rem/1.45 Arial, sans-serif;
 }
 
-/* Pisa la foto principal por la derecha y cubre parte de photo--under-note */
 .note--appearance {
   top: 11%;
   right: 7%;
@@ -322,7 +309,6 @@ body {
   transform: rotate(2.5deg);
 }
 
-/* Pisa la foto principal por la izquierda y muerde photo--detail */
 .note--clothing {
   top: 27%;
   left: 8%;
@@ -330,7 +316,6 @@ body {
   transform: rotate(-2.5deg);
 }
 
-/* Pisa photo--extra-left */
 .note--presence {
   bottom: 8%;
   left: 8%;
@@ -339,7 +324,6 @@ body {
   transform: rotate(1.5deg);
 }
 
-/* Pisa photo--side y photo--bottom-center */
 .note--story {
   bottom: 5%;
   right: 8%;
@@ -350,7 +334,6 @@ body {
   border-color: #d6b46d88;
 }
 
-/* Nota crema justo debajo de la foto principal, pisando su borde inferior */
 .sticky-note {
   position: absolute;
   z-index: 8;
@@ -378,7 +361,6 @@ body {
   font: italic 0.75rem/1.38 Georgia, serif;
 }
 
-/* Recorte de prensa pisando la zona media-baja */
 .news-clipping {
   position: absolute;
   z-index: 6;
@@ -409,8 +391,6 @@ body {
   font: 0.73rem/1.35 "Times New Roman", serif;
 }
 
-/* --- DECORACIÓN ENCIMA Y DEBAJO DE LA FOTO PRINCIPAL --- */
-/* Sello rojo pisando la esquina inferior izquierda de la foto principal */
 .classified-stamp {
   position: absolute;
   top: 37%;
@@ -427,7 +407,6 @@ body {
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
 }
 
-/* Ficha roja apoyada encima de la foto principal */
 .chip--main-overlay {
   top: 8%;
   left: 57%;
@@ -435,7 +414,6 @@ body {
   transform: rotate(14deg);
 }
 
-/* Recibo de caja asomando entre la foto principal y las notas centrales */
 .casino-receipt {
   position: absolute;
   z-index: 5;
@@ -475,7 +453,6 @@ body {
   opacity: 0.75;
 }
 
-/* Cartas asomando POR DEBAJO de la foto principal (z-index: 2) */
 .playing-card {
   position: absolute;
   z-index: 2;
@@ -527,7 +504,6 @@ body {
   transform: rotate(19deg);
 }
 
-/* Dados */
 .casino-die {
   position: absolute;
   z-index: 9;
@@ -550,7 +526,6 @@ body {
   transform: rotate(14deg);
 }
 
-/* Fichas */
 .casino-chip {
   position: absolute;
   z-index: 9;
@@ -613,7 +588,6 @@ body {
   bottom: 2%;
 }
 
-/* --- RESPONSIVO PARA IFRAMES ESTRECHOS O MÓVIL --- */
 @media (max-width: 760px) {
   .description-board {
     padding: 1rem;
