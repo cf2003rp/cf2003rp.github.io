@@ -60,7 +60,6 @@ body {
   font-weight: 400;
 }
 
-/* --- CARCASA DE LA MÁQUINA --- */
 .slot-cabinet {
   position: relative;
   width: 100%;
@@ -99,7 +98,6 @@ body {
   font-size: 0.65rem;
 }
 
-/* --- ZONA DE RODILLOS Y PALANCA --- */
 .cabinet-body {
   position: relative;
   display: flex;
@@ -254,7 +252,6 @@ body {
   border: 1px solid #9e8d72;
 }
 
-/* Palanca lateral */
 .slot-lever {
   position: absolute;
   right: 2px;
@@ -305,7 +302,6 @@ body {
   transform: translateY(40px);
 }
 
-/* --- BANDEJA INFERIOR: FICHA --- */
 .relation-dossier {
   margin-top: 0.6rem;
   padding: 0.6rem 0.85rem;
@@ -415,7 +411,6 @@ body {
   color: var(--muted);
 }
 
-/* --- BANDEJA DE FICHAS DE CASINO --- */
 .cabinet-dock {
   display: flex;
   flex-wrap: wrap;
@@ -477,7 +472,6 @@ body {
   filter: sepia(0.06) saturate(1) brightness(1.03);
 }
 
-/* --- RESPONSIVO PARA IFRAMES ESTRECHOS (< 580px) --- */
 @media (max-width: 580px) {
   .cabinet-body {
     padding-right: 0;
