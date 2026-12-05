@@ -40,91 +40,12 @@
         transform: rotate(-6deg);
       }
     </style>
-
-    <!--main class="basics">
-      <header class="encabezado">
-        <p class="sobrelinea">ARCHIVO DE PERSONAJE · 01</p>
-        <h1>Datos básicos</h1>
-        <p class="introduccion">
-          Una mirada rápida a la información esencial de Arthur.
-        </p>
-      </header>
-
-      <section class="collage" aria-label="Imágenes del personaje">
-        <figure class="imagen-principal">
-          <img src="Data/Images/kit-retrato.png" alt="Retrato de Arthur" />
-          <figcaption>Arthur</figcaption>
-        </figure>
-
-        <figure class="imagen-detalle detalle-uno">
-          <img
-            src="Data/Images/kit-detalle-1.png"
-            alt="Detalle de [descripción]"
-          />
-        </figure>
-
-        <figure class="imagen-detalle detalle-dos">
-          <img
-            src="Data/Images/kit-detalle-2.png"
-            alt="Detalle de [descripción]"
-          />
-        </figure>
-      </section>
-
-      <section class="datos" aria-label="Información básica">
-        <article class="dato dato-destacado">
-          <h2>Nombre completo</h2>
-          <p>[Nombre completo]</p>
-        </article>
-
-        <article class="dato">
-          <h2>Cupo</h2>
-          <p>[Cupo]</p>
-        </article>
-
-        <article class="dato">
-          <h2>Edad</h2>
-          <p>[Edad]</p>
-        </article>
-
-        <article class="dato">
-          <h2>Estatura</h2>
-          <p>[Estatura]</p>
-        </article>
-
-        <article class="dato">
-          <h2>Generación</h2>
-          <p>[Generación]</p>
-        </article>
-
-        <article class="dato">
-          <h2>Maldición</h2>
-          <p>[Maldición]</p>
-        </article>
-
-        <article class="dato">
-          <h2>FC</h2>
-          <p>[FC]</p>
-        </article>
-
-        <article class="dato">
-          <h2>Procedencia</h2>
-          <p>[Procedencia]</p>
-        </article>
-      </section>
-    </main-->
     <main class="mesa-casino">
-      <!-- Líneas doradas de mesa de juego -->
-      <div class="arco-tapete" aria-hidden="true">
-        <span>HIGH STAKES TABLE · LA BANCA SIEMPRE RECUERDA · BLACK VIP</span>
-      </div>
 
-      <!-- Dorsos de cartas asomando detrás del naipe principal -->
       <div class="dorso-carta dorso-1" aria-hidden="true"></div>
       <div class="dorso-carta dorso-2" aria-hidden="true"></div>
       <div class="dorso-carta dorso-3" aria-hidden="true"></div>
 
-      <!-- Fichas de casino apiladas -->
       <div class="ficha-pila ficha-izq" aria-hidden="true">
         <div class="ficha-cara"><span>♠</span><small>500</small></div>
       </div>
@@ -132,7 +53,6 @@
         <div class="ficha-cara"><span>♦</span><small>VIP</small></div>
       </div>
 
-      <!-- Par de dados de marfil sobre el tapete -->
       <div class="dados-casino" aria-hidden="true">
         <div class="dado dado-1">
           <span></span><span></span><span></span><span></span><span></span>
@@ -140,9 +60,7 @@
         <div class="dado dado-2"><span></span><span></span><span></span></div>
       </div>
 
-      <!-- NAIPE MAESTRO OSCURO (~520px de alto) -->
       <section class="naipe-maestro" aria-label="Carta oficial del personaje">
-        <!-- Índices de esquina (A♠) -->
         <div class="indice-carta indice-sup" aria-hidden="true">
           <span class="letra">A</span>
           <span class="palo">♠</span>
@@ -152,7 +70,6 @@
           <span class="palo">♠</span>
         </div>
 
-        <!-- Marco grabado de baraja de lujo -->
         <div class="marco-interior">
           <header class="cabecera-naipe">
             <span class="ornamento">♦ ♣</span>
@@ -161,7 +78,6 @@
           </header>
 
           <div class="contenido-naipe">
-            <!-- Columna izquierda: Retrato principal + Abanico de 3 mini-cartas (4 fotos) -->
             <aside
               class="zona-retratos"
               aria-label="Galería de cartas del personaje"
@@ -173,7 +89,6 @@
                 <div class="esquina-figura inf"><span>K♦</span></div>
               </figure>
 
-              <!-- Abanico de 3 cartas de mano -->
               <div class="abanico-detalles">
                 <figure class="mini-carta carta-1">
                   <img
@@ -196,11 +111,9 @@
               </div>
             </aside>
 
-            <!-- Columna derecha: Placa + 5ª foto + Datos + Lacre -->
             <div class="zona-datos">
               <div class="marca-palo" aria-hidden="true">♠</div>
 
-              <!-- Cabecera de datos: Placa de jugador + 5ª imagen tipo carta extra -->
               <div class="fila-superior-datos">
                 <div class="placa-titular">
                   <span class="etiqueta-casino">NOMBRE</span>
@@ -220,7 +133,6 @@
                 </figure>
               </div>
 
-              <!-- Rejilla de 7 datos básicos -->
               <div class="rejilla-apuestas">
                 <div class="casilla-dato">
                   <span class="etiqueta-casino"
@@ -250,18 +162,11 @@
                   <p class="valor-dato">Segunda</p>
                 </div>
 
-                <!--div class="casilla-dato casilla-maldicion">
-                  <span class="etiqueta-casino"
-                    ><i class="palo-burdeos">♦</i> MALDICIÓN</span
-                  >
-                  <p class="valor-dato">Insensibilidad</p>
-                </div-->
                 <div
                   class="carta-flip"
                   onclick="this.classList.toggle('volteada')"
                 >
                   <div class="carta-interior">
-                    <!-- CARA FRONTAL: Compacta y mantiene el hueco fijo en tu diseño -->
                     <div class="casilla-dato casilla-maldicion cara-frente">
                       <span class="etiqueta-casino"
                         ><i class="palo-burdeos">♦</i> MALDICIÓN</span
@@ -269,7 +174,6 @@
                       <p class="valor-dato">Insensibilidad</p>
                     </div>
 
-                    <!-- CARA TRASERA: Flota por encima de todo al girar sin mover lo de alrededor -->
                     <div class="casilla-dato casilla-maldicion cara-dorso">
                       <span class="etiqueta-casino"
                         ><i class="palo-burdeos">♦</i> MALDICIÓN:
@@ -299,17 +203,6 @@
                 </div>
               </div>
 
-              <!-- Pie con lacre burdeos, ficha mini y firma -->
-              <!--footer class="pie-naipe">
-                <div class="lacre-casino" aria-hidden="true">
-                  <span>♠</span>
-                </div>
-                <div class="mini-ficha-sello" aria-hidden="true">♦</div>
-                <div class="firma-jugador">
-                  <span class="trazo">Arth</span>
-                  <small>RÚBRICA AUTORIZADA · BANCA CENTRAL</small>
-                </div>
-              </footer-->
               <footer class="pie-naipe">
                 <div class="lacre-casino" aria-hidden="true">
                   <span>♠</span>
@@ -325,7 +218,6 @@
                       width: 130px;
                     "
                   >
-                    <!-- Firma vectorial estilo Monsieur La Doulaise -->
                     <svg
                       viewBox="0 0 260 95"
                       style="
@@ -341,7 +233,6 @@
                       fill="none"
                       xmlns="http://w3.org"
                     >
-                      <!-- Inicial A caligráfica con floritura -->
                       <path
                         d="M22 72 C 12 75, 8 62, 24 46 C 42 28, 68 12, 74 16 C 78 20, 62 52, 54 74 M 28 54 C 46 48, 72 44, 88 46"
                         stroke="currentColor"
@@ -349,7 +240,6 @@
                         stroke-linecap="round"
                         stroke-linejoin="round"
                       />
-                      <!-- Letras r-t-h enlazadas y rúbrica larga -->
                       <path
                         d="M72 64 C 78 54, 84 48, 88 52 C 90 55, 86 64, 92 64 C 100 64, 118 28, 124 18 C 126 14, 114 54, 118 63 C 122 68, 134 54, 144 36 C 152 22, 156 16, 152 24 C 146 38, 138 62, 142 64 C 146 65, 154 52, 160 54 C 165 56, 162 65, 174 63 C 192 60, 224 55, 248 53"
                         stroke="currentColor"
@@ -357,7 +247,6 @@
                         stroke-linecap="round"
                         stroke-linejoin="round"
                       />
-                      <!-- Travesaño de la t -->
                       <path
                         d="M108 38 C 120 35, 134 33, 144 33"
                         stroke="currentColor"
@@ -366,7 +255,7 @@
                       />
                     </svg>
                   </span>
-                  <small>RÚBRICA AUTORIZADA · BANCA CENTRAL</small>
+                  <small>FIRMA</small>
                 </div>
               </footer>
             </div>
