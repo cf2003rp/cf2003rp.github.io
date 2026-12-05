@@ -219,7 +219,7 @@ No conforme con ello, Seth culpó del asesinato de su padre a  Arthur y lo conde
   },
   {
     era: "CAPÍTULO V",
-    title: "Della Fortuna",
+    title: "Arthur Della Fortuna",
     images: [
       {
         src: "../Images/cap5-dellafortuna.jpg",
