@@ -30,10 +30,7 @@ const RELATIONS_DATA = [
   }*/
 ];
 
-/* =========================================================================
-   2. PERFILES POR DEFECTO (3 imágenes distintas cuando RELATIONS_DATA = [])
-   Pon aquí tus 3 imágenes y textos de espera:
-   ========================================================================= */
+
 const DEFAULT_RELATIONS_DATA = [
   {
     name: "Anonimo I",
@@ -64,9 +61,6 @@ const DEFAULT_RELATIONS_DATA = [
   },
 ];
 
-/* =========================================================================
-   3. LÓGICA AUTOMÁTICA (No hace falta modificar nada aquí abajo)
-   ========================================================================= */
 const ACTIVE_LIST =
   RELATIONS_DATA.length > 0 ? RELATIONS_DATA : DEFAULT_RELATIONS_DATA;
 
