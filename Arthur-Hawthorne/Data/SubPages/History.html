@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <title>History</title>
+    <link
+      href="https://fonts.googleapis.com/css2?display=swap&family=Funnel+Display:ital,wght@0,800;1,800&family=Kosugi+Maru:ital,wght@0,400;1,400&family=Orelega+One:ital,wght@0,400;1,400&family=Ojuju:ital,wght@0,800;1,800"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link rel="stylesheet" type="text/css" href="../StyleSheets/History.css" />
+    <!--link rel="stylesheet" type="text/css" href="../StyleSheets/Font.css" /-->
+  </head>
+  <body>
+    <link rel="stylesheet" href="https://googleapis.com" />
+
+    <main class="history-board">
+      <section class="book-stage" aria-label="Libro ilustrado de historia">
+        <!-- =========================================================
+         VISTA 1: PORTADA DEL LIBRO
+         ========================================================= -->
+        <div class="book-cover" id="book-cover">
+          <div class="cover-spine" aria-hidden="true"></div>
+          <div class="cover-corners" aria-hidden="true"></div>
+
+          <div class="cover-content">
+            <span class="cover-seal">◆ ARCHIVO RESERVADO · TOMO I ◆</span>
+            <h1 class="cover-title">Arthur's Background Story</h1>
+            <p class="cover-subtitle">--Frase--</p>
+
+            <div class="cover-emblem" aria-hidden="true">♠</div>
+
+            <button type="button" class="btn-open-book" id="btn-open-book">
+              ABRIR LIBRO ▸
+            </button>
+          </div>
+        </div>
+
+        <!-- =========================================================
+         VISTA 2: LIBRO ABIERTO
+         ========================================================= -->
+        <div class="book-open is-hidden" id="book-open">
+          <div class="book-topbar">
+            <button type="button" class="book-close-btn" id="btn-close-book">
+              ✕ CERRAR PORTADA
+            </button>
+            <button type="button" class="book-close-btn" id="btn-go-index">
+              ☰ ÍNDICE
+            </button>
+            <span class="book-indicator" id="page-indicator"
+              >CAPÍTULO 1 / 4</span
+            >
+          </div>
+
+          <!--article class="book-spread" id="book-spread" aria-live="polite">
+            <div
+              class="page-flip-leaf"
+              id="page-flip-leaf"
+              aria-hidden="true"
+            ></div>
+
+            <div class="book-page book-page--left">
+              <div class="taped-photo">
+                <span class="tape tape--tl" aria-hidden="true"></span>
+                <span class="tape tape--br" aria-hidden="true"></span>
+                <img
+                  id="chapter-img"
+                  src="../Images/historia-1.jpg"
+                  alt="[Ilustración del capítulo]"
+                />
+                <span class="photo-caption" id="chapter-caption"
+                  >[Pie de foto]</span
+                >
+              </div>
+              <span class="page-num page-num--left" id="page-num-left">01</span>
+            </div>
+
+            <div class="book-gutter" aria-hidden="true"></div>
+
+            <div class="book-page book-page--right">
+              <span class="chapter-era" id="chapter-era">[ETAPA O FECHA]</span>
+              <h2 class="chapter-title" id="chapter-title">
+                [Título del capítulo]
+              </h2>
+              <div class="chapter-divider" aria-hidden="true"></div>
+              <p class="chapter-text" id="chapter-text">[Texto del capítulo]</p>
+              <span class="page-num page-num--right" id="page-num-right"
+                >02</span
+              >
+            </div>
+          </article-->
+
+          <article class="book-spread" id="book-spread" aria-live="polite">
+            <!-- Hoja animada que cruza el libro -->
+            <div
+              class="page-flip-leaf"
+              id="page-flip-leaf"
+              aria-hidden="true"
+            ></div>
+
+            <!-- Página izquierda -->
+            <div class="book-page book-page--left">
+              <div class="page-header-left" id="page-header-left">
+                <span class="chapter-era" id="chapter-era"
+                  >[ETAPA O FECHA]</span
+                >
+                <h2 class="chapter-title" id="chapter-title">
+                  [Título del capítulo]
+                </h2>
+                <div class="chapter-divider" aria-hidden="true"></div>
+              </div>
+
+              <div class="chapter-text" id="chapter-text-left"></div>
+              <span class="page-num page-num--left" id="page-num-left">01</span>
+            </div>
+
+            <!-- Pliegue central -->
+            <div class="book-gutter" aria-hidden="true"></div>
+
+            <!-- Página derecha -->
+            <div class="book-page book-page--right">
+              <div class="chapter-text" id="chapter-text-right"></div>
+              <span class="page-num page-num--right" id="page-num-right"
+                >02</span
+              >
+            </div>
+          </article>
+
+          <nav class="book-controls" aria-label="Navegación de páginas">
+            <button type="button" class="page-btn" id="btn-prev-page">
+              ◀ ANTERIOR
+            </button>
+
+            <div class="page-dots" id="page-dots" aria-hidden="true"></div>
+
+            <button type="button" class="page-btn" id="btn-next-page">
+              SIGUIENTE ▶
+            </button>
+          </nav>
+        </div>
+      </section>
+    </main>
+    <script src="../Scripts/History.js"></script>
+  </body>
+</html>
