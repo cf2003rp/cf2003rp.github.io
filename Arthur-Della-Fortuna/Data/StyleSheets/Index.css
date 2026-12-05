@@ -33,7 +33,6 @@
     background-position: center;
     background-size: auto;
     scale: 1.5;
-    /* tamaño original de la imagen */
     background-repeat: no-repeat;
     transform: translate(calc(var(--mouse-x, 0) * -10px),
         calc(var(--mouse-y, 0) * -10px));
@@ -196,7 +195,6 @@
     pointer-events: none;
   }
 
-  /* Brillo exterior al pasar el cursor, sin perder el sombreado */
   .moneda:hover,
   .moneda:focus-visible {
     filter: brightness(1.18);
@@ -373,7 +371,6 @@
         #000 100%);
   }
 
-  /* El panel permanece preparado, pero cerrado, al cargar la página */
   .panel-seccion {
     display: block;
     position: absolute;
@@ -418,7 +415,6 @@
     pointer-events: none;
   }
 
-  /* Oculta el nombre y los créditos mientras se ve una sección */
   .pagina.vista-seccion .ficha {
     opacity: 0;
     visibility: hidden;
@@ -435,26 +431,11 @@
       visibility 0s linear 600ms;
   }
 
-  /*  .pagina:not(.vista-seccion) .ficha,
-  .pagina:not(.vista-seccion) .creditos {
-    visibility: visible;
-    transition:
-      opacity 700ms ease,
-      transform 700ms cubic-bezier(.22, .8, .25, 1),
-      visibility 0s;
-  }
-
-  .pagina:not(.vista-seccion) .ficha {
-    opacity: 1;
-  }*/
-
   .pagina:not(.vista-seccion) .creditos {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
 
-
-  /* Personaje a un lado */
   .pagina.vista-seccion .personaje-parallax {
     left: 12%;
     transform: translateX(-50%);
@@ -466,15 +447,12 @@
   .pagina.vista-seccion.personaje-derecha .personaje-parallax {
     left: 88%;
   }
-
-  /* La zona de monedas ocupa toda la página */
   .pagina.vista-seccion .zona-monedas {
     inset: 0;
     width: auto;
     pointer-events: none;
   }
 
-  /* Las monedas siguen en posición absoluta para que puedan deslizarse */
   .pagina.vista-seccion .zona-monedas .moneda {
     position: absolute;
     width: clamp(88px, 12vh, 118px);
@@ -485,7 +463,6 @@
       top 1.8s cubic-bezier(.22, .8, .25, 1);
   }
 
-  /* Columna en zigzag, al lado izquierdo */
   .pagina.vista-seccion .zona-monedas .moneda:nth-child(1) {
     left: 27% !important;
     top: 8% !important;
@@ -516,7 +493,6 @@
     top: 83% !important;
   }
 
-  /* Cuando el personaje está a la derecha, el zigzag va al lado derecho */
   .pagina.vista-seccion.personaje-derecha .zona-monedas .moneda:nth-child(1) {
     left: 66% !important;
   }
@@ -541,7 +517,6 @@
     left: 73% !important;
   }
 
-  /* La moneda de la sección abierta desaparece */
   .moneda-seleccionada {
     pointer-events: none;
     animation: moneda-sale-por-el-borde 700ms ease-in forwards !important;
@@ -554,14 +529,11 @@
     }
   }
 
-
-  /* El panel cambia de lado cuando el personaje está a la derecha */
   .pagina.vista-seccion.personaje-derecha .panel-seccion {
     right: auto;
     left: 4%;
   }
 
-  /* Ajustes para pantallas más pequeñas */
   @media (max-width: 1500px) and (orientation: landscape) {
     .pagina.vista-seccion .personaje-parallax {
       height: 75svh;
@@ -618,7 +590,6 @@
     background: transparent;
   }
 
-  /* Animación de regreso del personaje y las monedas a la portada */
   .pagina.volviendo .personaje-parallax {
     transition:
       left 1.2s cubic-bezier(.22, .8, .25, 1),
@@ -631,7 +602,6 @@
       top 1.8s cubic-bezier(.22, .8, .25, 1);
   }
 
-  /* Nombre, frase y créditos esperan abajo y luego suben al aparecer */
   .ficha h1,
   .ficha .subtitulo,
   .creditos {
@@ -665,13 +635,11 @@
     }
   }
 
-  /* Coloca el nombre y la frase más abajo en la portada */
   .pagina .ficha {
     top: 65%;
     margin-top: 0;
   }
 
-  /* Estado normal de la información en la portada */
   .pagina .ficha h1,
   .pagina .ficha .subtitulo {
     opacity: 1;
@@ -680,20 +648,6 @@
       opacity 650ms ease,
       transform 650ms cubic-bezier(.22, .8, .25, 1);
   }
-
-  /*  .pagina.vista-seccion .ficha h1,
-  .pagina.vista-seccion .ficha .subtitulo {
-    opacity: 0;
-    transform: translateY(45px);
-  }
-
-  .pagina.volviendo .ficha h1,
-  .pagina.volviendo .ficha .subtitulo {
-    opacity: 0;
-    transform: translateY(45px);
-  }*/
-
-  /* En portada: ficha y créditos visibles */
   .pagina .ficha {
     visibility: visible;
     opacity: 1;
@@ -717,7 +671,6 @@
       transform 650ms cubic-bezier(.22, .8, .25, 1);
   }
 
-  /* Al abrir una subpágina, ficha y créditos bajan y desaparecen */
   .pagina.vista-seccion .ficha {
     visibility: hidden;
     opacity: 0;
@@ -740,7 +693,6 @@
       visibility 0s linear 650ms;
   }
 
-  /* Al regresar, permanecen ocultos hasta que termina el movimiento */
   .pagina.volviendo .ficha h1,
   .pagina.volviendo .ficha .subtitulo {
     opacity: 0;
@@ -752,8 +704,6 @@
     transform: translateX(-50%) translateY(45px);
   }
 
-
-  /* El contenido ocupa casi toda la pantalla; queda espacio para Volver */
   .pagina.vista-creditos .contenido-seccion {
     height: calc(100% - 3.5rem);
   }
@@ -768,9 +718,6 @@
     border-radius: 16px;
   }
 
-
-  /* Al abrir créditos, se ocultan los elementos de portada,
-   pero se conserva visible el fondo parallax */
   .pagina.vista-creditos .personaje-parallax,
   .pagina.vista-creditos .zona-monedas,
   .pagina.vista-creditos .ficha,
@@ -810,7 +757,6 @@
     display: inline-block;
   }
 
-  /* Al cerrar créditos, la escena vuelve mientras el panel se encoge */
   .pagina.vista-creditos.cerrando-creditos .personaje-parallax,
   .pagina.vista-creditos.cerrando-creditos .zona-monedas,
   .pagina.vista-creditos.cerrando-creditos .ficha,
