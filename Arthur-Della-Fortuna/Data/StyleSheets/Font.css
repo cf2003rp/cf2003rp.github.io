@@ -472,7 +472,7 @@ button {
 }
 
 .chapter-title {
-  font-size: 1.22rem !important;
+  font-size: 1.4rem !important;
   font-weight: 400 !important;
 }
 
@@ -480,7 +480,6 @@ button {
 .photo-caption,
 .chapter-text,
 .chapter-text p,
-.chapter-title
 .toc-link {
   font-family: var(--fuente-libro) !important;
 }
