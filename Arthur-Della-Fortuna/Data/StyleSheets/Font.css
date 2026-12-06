@@ -471,19 +471,16 @@ button {
   font-size: 1.3rem !important;
 }
 
-.chapter-title
-.toc-link{
-     font-family: var(--fuente-libro) !important;
-}
 .chapter-title {
-  font-size: 1.4rem !important;
+  font-size: 1.22rem !important;
   font-weight: 400 !important;
 }
 
 .chapter-era,
 .photo-caption,
 .chapter-text,
-.chapter-text p{
+.chapter-text p,
+.toc-link {
   font-family: var(--fuente-libro) !important;
 }
 
@@ -508,8 +505,8 @@ button {
 
 .chapter-text,
 .chapter-text p {
-  font-size: 0.82rem !important;
-  line-height: 1.5 !important;
+  font-size: 0.8rem !important;
+  line-height: 1.49 !important;
   letter-spacing: 0.4px !important;
 }
 
