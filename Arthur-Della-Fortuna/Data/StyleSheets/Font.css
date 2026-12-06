@@ -2,6 +2,7 @@
 /* =========================================================
    IMPORTACIÓN DE FUENTES DE GOOGLE FONTS
    ========================================================= */
+@import url('https://googleapis.com');
 
 :root {
   --fuente-titulo: 'Cinzel', Georgia, serif;
@@ -55,12 +56,13 @@ button {
    1. PÁGINA PRINCIPAL (INDEX.CSS)
    ========================================================= */
 .pagina h1 {
-  font-size: clamp(2rem, 5vw, 3.5rem) !important;
+  font-size: 4.2rem !important;
   letter-spacing: 0.08em !important;
 }
 
 .pagina .subtitulo {
   font-family: var(--fuente-sello) !important;
+  font-size: 1.45rem !important;
   letter-spacing: 0.15em !important;
   text-transform: uppercase !important;
 }
@@ -68,25 +70,34 @@ button {
 .moneda {
   font-family: var(--fuente-titulo) !important;
   font-weight: 700 !important;
-  font-size: clamp(14px, 1.6vw, 18px) !important;
+  font-size: 27px !important;
   line-height: 1.1 !important;
 }
 
 .pagina.vista-seccion .zona-monedas .moneda {
-  font-size: clamp(12px, 1.8vh, 17px) !important;
+  font-size: 19px !important;
 }
+
 
 .creditos {
   font-family: var(--fuente-sello) !important;
-  font-size: 0.8rem !important;
-  letter-spacing: 0.12em !important;
+  font-size: 1.15rem !important;
+  letter-spacing: 0.14em !important;
 }
 
 .volver,
 .volver-creditos {
   font-family: var(--fuente-sello) !important;
-  font-size: 1rem !important;
+  font-size: 1.4rem !important;
 }
+
+
+#aviso-girar {
+  font-family: var(--fuente-titulo) !important;
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+}
+
 
 /* =========================================================
    2. SUBPÁGINA 1: FICHA DE PERSONAJE (NAIPE MAESTRO)
@@ -204,6 +215,7 @@ button {
   letter-spacing: 0.13em !important;
   text-transform: uppercase !important;
 }
+
 
 /* =========================================================
    3. SUBPÁGINA 2: ARTHUR'S MIND (MIND.CSS)
@@ -598,7 +610,6 @@ button {
   font-weight: 700 !important;
 }
 
-/* Modal de carta grande */
 .hobby-modal__card .slot-number {
   font-size: 0.9rem !important;
   letter-spacing: 0.16em !important;
