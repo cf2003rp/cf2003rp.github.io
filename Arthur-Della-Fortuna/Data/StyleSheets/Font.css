@@ -2,8 +2,6 @@
 /* =========================================================
    IMPORTACIÓN DE FUENTES DE GOOGLE FONTS
    ========================================================= */
-@import url('https://googleapis.com');
-
 :root {
   --fuente-titulo: 'Cinzel', Georgia, serif;
   --fuente-cuerpo: 'Cormorant Garamond', Georgia, serif;
