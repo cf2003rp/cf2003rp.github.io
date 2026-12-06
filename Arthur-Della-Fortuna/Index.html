@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
-<head>
+  <head>
     <title>Arthur Della Fortuna</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light only" />
 
     <meta
@@ -24,8 +24,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Arthur Della Fortuna" />
     <meta name="twitter:description" content="--frase--" />
-    <meta name="twitter:image" content="https://cf2003rp.github.io/Arthur-Della-Fortuna/Data/Images/header.jpg" />
-    
+    <meta
+      name="twitter:image"
+      content="https://cf2003rp.github.io/Arthur-Della-Fortuna/Data/Images/header.jpg"
+    />
+
     <meta
       property="og:url"
       content="https://cf2003rp.github.io/Arthur-Della-Fortuna/Index.html"
@@ -45,96 +48,101 @@
     <link rel="stylesheet" type="text/css" href="Data/StyleSheets/Font.css" />
   </head>
 
-    <body>
+  <body>
     <main class="pagina">
+      <div id="aviso-girar">
+        <p>Gira el móvil en horizontal para ver la página</p>
+      </div>
       <div class="viñeta" aria-hidden="true"></div>
 
       <div class="fondo-parallax" aria-hidden="true"></div>
 
-      <img
-        class="personaje-parallax"
-        src="Data/Images/KitProfile.png"
-        alt=""
-        aria-hidden="true"
-      />
+      <div id="escenario">
+        <img
+          class="personaje-parallax"
+          src="Data/Images/KitProfile.png"
+          alt=""
+          aria-hidden="true"
+        />
 
-      <section class="ficha">
-        <h1>Arthur Della Fortuna</h1>
-        <p class="subtitulo">--frase--</p>
-      </section>
-      <!--a class="creditos" href="Data/SubPages/Credits.html">✦ Créditos ✦</a-->
+        <section class="ficha">
+          <h1>Arthur Della Fortuna</h1>
+          <p class="subtitulo">--frase--</p>
+        </section>
+        <a class="creditos" href="Data/SubPages/Credits.html">✦ Créditos ✦</a>
 
-      <div class="zona-monedas">
-        <a
-          class="moneda"
-          href="Data/SubPages/Basics.html"
-          aria-label="Basics"
-          style="--duracion: 6s; --demora: -3s"
+        <div class="zona-monedas">
+          <a
+            class="moneda"
+            href="Data/SubPages/Basics.html"
+            aria-label="Basics"
+            style="--duracion: 6s; --demora: -3s"
+          >
+            Basics
+          </a>
+
+          <a
+            class="moneda"
+            href="Data/SubPages/Description.html"
+            aria-label="Description"
+            style="--duracion: 4.8s; --demora: -2s"
+          >
+            Description
+          </a>
+
+          <a
+            class="moneda"
+            href="Data/SubPages/Mind.html"
+            aria-label="Mind"
+            style="--duracion: 5.7s; --demora: -4s"
+          >
+            Mind
+          </a>
+
+          <a
+            class="moneda"
+            href="Data/SubPages/Hobbies.html"
+            aria-label="Hobbies"
+            style="--duracion: 6.2s; --demora: -0.8s"
+          >
+            Hobbies
+          </a>
+
+          <a
+            class="moneda"
+            href="Data/SubPages/History.html"
+            aria-label="History"
+            style="--duracion: 4.9s; --demora: -3s"
+          >
+            History
+          </a>
+
+          <a
+            class="moneda"
+            href="Data/SubPages/Relations.html"
+            aria-label="Relations"
+            style="--duracion: 5.5s; --demora: -2.5s"
+          >
+            Relations
+          </a>
+        </div>
+
+        <section
+          class="panel-seccion"
+          aria-label="Contenido de la sección"
+          aria-hidden="true"
         >
-          Basics
-        </a>
+          <button class="volver" type="button">← Volver</button>
+          <button class="volver-creditos" type="button">
+            ← Volver a la portada
+          </button>
 
-        <a
-          class="moneda"
-          href="Data/SubPages/Description.html"
-          aria-label="Description"
-          style="--duracion: 4.8s; --demora: -2s"
-        >
-          Description
-        </a>
-
-        <a
-          class="moneda"
-          href="Data/SubPages/Mind.html"
-          aria-label="Mind"
-          style="--duracion: 5.7s; --demora: -4s"
-        >
-          Mind
-        </a>
-
-        <a
-          class="moneda"
-          href="Data/SubPages/Hobbies.html"
-          aria-label="Hobbies"
-          style="--duracion: 6.2s; --demora: -0.8s"
-        >
-          Hobbies
-        </a>
-
-        <a
-          class="moneda"
-          href="Data/SubPages/History.html"
-          aria-label="History"
-          style="--duracion: 4.9s; --demora: -3s"
-        >
-          History
-        </a>
-
-        <a
-          class="moneda"
-          href="Data/SubPages/Relations.html"
-          aria-label="Relations"
-          style="--duracion: 5.5s; --demora: -2.5s"
-        >
-          Relations
-        </a>
+          <iframe
+            class="contenido-seccion"
+            title="Contenido de la sección"
+          ></iframe>
+        </section>
       </div>
-
-      <section
-        class="panel-seccion"
-        aria-label="Contenido de la sección"
-        aria-hidden="true"
-      >
-        <button class="volver" type="button">← Volver</button>
-        <button class="volver-creditos" type="button">
-          ← Volver a la portada
-        </button>
-
-        <iframe
-          class="contenido-seccion"
-          title="Contenido de la sección"
-        ></iframe>
-      </section>
     </main>
     <script src="Data/Scripts/Index.js"></script>
   </body>
