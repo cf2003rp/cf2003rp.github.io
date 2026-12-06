@@ -1,173 +1,255 @@
-const pagina = document.querySelector(".pagina");
-const panel = document.querySelector(".panel-seccion");
-const iframe = document.querySelector(".contenido-seccion");
-const botonVolver = document.querySelector(".volver");
-const zonaMonedas = document.querySelector(".zona-monedas");
-const enlaceCreditos = document.querySelector(".creditos");
-const botonVolverCreditos = document.querySelector(".volver-creditos");
+document.addEventListener("DOMContentLoaded", () => {
+  const mind = document.getElementById("mind");
+  const entrar = document.getElementById("entrar");
+  const progreso = document.getElementById("progreso");
 
-let cambiando = false;
-
-window.addEventListener("pointermove", (event) => {
-  const x = (event.clientX / window.innerWidth - 0.5) * 2;
-  const y = (event.clientY / window.innerHeight - 0.5) * 2;
-
-  pagina.style.setProperty("--mouse-x", x.toFixed(3));
-  pagina.style.setProperty("--mouse-y", y.toFixed(3));
-  pagina.style.setProperty("--sombra-x", `${-x * 5}px`);
-  pagina.style.setProperty("--sombra-y", `${-y * 3}px`);
-});
-
-pagina.addEventListener("pointerleave", () => {
-  pagina.style.setProperty("--mouse-x", 0);
-  pagina.style.setProperty("--mouse-y", 0);
-  pagina.style.setProperty("--sombra-x", "0px");
-  pagina.style.setProperty("--sombra-y", "0px");
-});
-
-function elegirMoneda(moneda) {
-  document.querySelectorAll(".moneda-seleccionada").forEach((anterior) => {
-    anterior.classList.remove("moneda-seleccionada");
-    anterior.classList.add("moneda-reapareciendo");
-
-    setTimeout(() => {
-      anterior.classList.remove("moneda-reapareciendo");
-    }, 850);
-  });
-
-  const centro = moneda.getBoundingClientRect().left + moneda.offsetWidth / 2;
-  pagina.classList.toggle("personaje-derecha", centro < window.innerWidth / 2);
-
-  moneda.classList.add("moneda-seleccionada");
-  iframe.src = moneda.href;
-}
-
-function esperarCierreDelPanel() {
-  return new Promise((resolve) => {
-    let terminado = false;
-
-    function terminar(evento) {
-      if (evento && evento.target !== panel) return;
-      if (evento && evento.propertyName !== "transform") return;
-      if (terminado) return;
-
-      terminado = true;
-      panel.removeEventListener("transitionend", terminar);
-      clearTimeout(respaldo);
-      resolve();
-    }
-
-    panel.addEventListener("transitionend", terminar);
-
-    const respaldo = setTimeout(() => terminar(), 750);
-
-    panel.classList.remove("panel-abierto");
-    panel.classList.add("panel-cerrando");
-  });
-}
-
-async function abrirSeccion(moneda) {
-  if (cambiando) return;
-
-  cambiando = true;
-  const yaEstabaEnUnaSeccion = pagina.classList.contains("vista-seccion");
-
-  if (yaEstabaEnUnaSeccion) {
-    await esperarCierreDelPanel();
+  if (entrar) {
+    entrar.addEventListener("click", () => {
+      const funcion = document.getElementById("funcion");
+      if (funcion) {
+        funcion.scrollIntoView({ behavior: "smooth" });
+      }
+    });
   }
 
-  elegirMoneda(moneda);
-  pagina.classList.add("vista-seccion");
+  if (mind && progreso) {
+    function actualizarEscena() {
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const avance = maxScroll > 0 ? window.scrollY / maxScroll : 0;
 
-  setTimeout(() => {
-    panel.classList.remove("panel-cerrando");
-    panel.classList.add("panel-abierto");
-    cambiando = false;
-  }, 1350);
-}
+      progreso.style.width = `${avance * 100}%`;
+      mind.classList.toggle("oscuro", avance > 0.24);
+    }
 
-zonaMonedas.addEventListener("click", (evento) => {
-  const moneda = evento.target.closest(".moneda");
-  if (!moneda) return;
+    window.addEventListener("scroll", actualizarEscena, { passive: true });
+    actualizarEscena();
 
-  evento.preventDefault();
-  abrirSeccion(moneda);
-});
-enlaceCreditos?.addEventListener("click", (evento) => {
-  evento.preventDefault();
-  if (cambiando) return;
+    document.addEventListener("pointermove", (event) => {
+      const x = (event.clientX / window.innerWidth - 0.5) * 24;
+      const y = (event.clientY / window.innerHeight - 0.5) * 24;
 
-  cambiando = true;
-  pagina.classList.add("vista-creditos");
-  iframe.src = enlaceCreditos.href;
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      panel.classList.remove("panel-cerrando");
-      panel.classList.add("panel-abierto");
-      cambiando = false;
+      mind.style.setProperty("--mouse-x", `${x}px`);
+      mind.style.setProperty("--mouse-y", `${y}px`);
     });
-  });
-});
 
-botonVolver.addEventListener("click", async () => {
-  if (cambiando) return;
+    document.addEventListener("pointerleave", () => {
+      mind.style.setProperty("--mouse-x", "0px");
+      mind.style.setProperty("--mouse-y", "0px");
+    });
+  }
 
-  cambiando = true;
-  await esperarCierreDelPanel();
+  const wheel = document.querySelector(".roulette-wheel");
+  const innerCards = document.querySelectorAll(".slot-card");
+  const modal = document.getElementById("hobbyModal");
+  let activeOriginCard = null;
 
-  pagina.classList.add("volviendo");
+  if (wheel && innerCards.length > 0) {
+    innerCards.forEach((card) => {
+      card.addEventListener("mouseenter", () => {
+        wheel.classList.add("is-paused");
+      });
 
-  document.querySelectorAll(".moneda-seleccionada").forEach((moneda) => {
-    moneda.classList.remove("moneda-seleccionada");
-  });
+      card.addEventListener("mouseleave", () => {
+        if (!modal || !modal.classList.contains("is-visible")) {
+          wheel.classList.remove("is-paused");
+        }
+      });
 
-  const monedas = [...document.querySelectorAll(".zona-monedas .moneda")];
-  monedas.forEach((moneda) => moneda.classList.add("moneda-regresando"));
+      card.addEventListener("click", () => {
+        if (!modal) return;
 
-  pagina.classList.remove(
-    "vista-seccion",
-    "vista-creditos",
-    "personaje-derecha",
-  );
+        const modalCard = document.getElementById("hobbyModalCard");
+        const modalNumber = document.getElementById("modalNumber");
+        const modalImg = document.getElementById("modalImg");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalDesc = document.getElementById("modalDesc");
 
-  iframe.src = "about:blank";
-  panel.classList.remove("panel-cerrando", "panel-abierto");
+        if (modalNumber)
+          modalNumber.textContent =
+            card.querySelector(".slot-number")?.textContent || "";
+        if (modalTitle)
+          modalTitle.textContent = card.querySelector("h2")?.textContent || "";
+        if (modalDesc)
+          modalDesc.textContent = card.querySelector("p")?.textContent || "";
 
-  setTimeout(() => {
-    monedas.forEach((moneda) => moneda.classList.remove("moneda-regresando"));
-    pagina.classList.remove("volviendo");
-    cambiando = false;
-  }, 900);
-});
+        const imgEl = card.querySelector("img");
+        if (modalImg && imgEl) {
+          modalImg.src = imgEl.src;
+          modalImg.alt = imgEl.alt;
+        }
 
-botonVolverCreditos.addEventListener("click", async () => {
-  if (cambiando) return;
+        if (modalCard) {
+          modalCard.classList.remove(
+            "slot-card--ivory",
+            "slot-card--burgundy",
+            "slot-card--dark",
+          );
+          if (card.classList.contains("slot-card--ivory"))
+            modalCard.classList.add("slot-card--ivory");
+          if (card.classList.contains("slot-card--burgundy"))
+            modalCard.classList.add("slot-card--burgundy");
+          if (card.classList.contains("slot-card--dark"))
+            modalCard.classList.add("slot-card--dark");
+          modalCard.getAnimations().forEach((anim) => anim.cancel());
+        }
 
-  cambiando = true;
+        wheel.classList.add("is-paused");
+        activeOriginCard = card;
 
-  pagina.classList.add("cerrando-creditos");
-  await esperarCierreDelPanel();
+        modal.classList.add("is-visible");
+        modal.setAttribute("aria-hidden", "false");
 
-  pagina.classList.remove("vista-creditos", "cerrando-creditos");
-  iframe.src = "about:blank";
-  panel.classList.remove("panel-cerrando", "panel-abierto");
+        const originRect = card.getBoundingClientRect();
+        const destRect = modalCard.getBoundingClientRect();
 
-  cambiando = false;
-});
+        const deltaX =
+          originRect.left +
+          originRect.width / 2 -
+          (destRect.left + destRect.width / 2);
+        const deltaY =
+          originRect.top +
+          originRect.height / 2 -
+          (destRect.top + destRect.height / 2);
+        const scaleX = originRect.width / destRect.width;
+        const scaleY = originRect.height / destRect.height;
 
-const frame = document.querySelector(".contenido-seccion");
+        card.style.visibility = "hidden";
 
-frame.addEventListener("load", () => {
-  frame.style.removeProperty("width");
-  frame.style.removeProperty("height");
-});
+        modalCard.animate(
+          [
+            {
+              transform: `translate(${deltaX}px, ${deltaY}px) scale(${scaleX}, ${scaleY}) perspective(1200px) rotateY(-360deg)`,
+              opacity: 1,
+            },
+            {
+              transform: `translate(0px, 0px) scale(1, 1) perspective(1200px) rotateY(0deg)`,
+              opacity: 1,
+            },
+          ],
+          {
+            duration: 600,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            fill: "forwards",
+          },
+        );
+      });
+    });
+  }
 
-window.addEventListener("message", (event) => {
-  if (event.origin !== window.location.origin) return;
-  if (event.source !== frame.contentWindow) return;
-  if (event.data?.tipo !== "description-size") return;
+  if (modal) {
+    const modalBackdrop = document.getElementById("hobbyBackdrop");
+    const modalClose = document.getElementById("hobbyClose");
+    const modalCard = document.getElementById("hobbyModalCard");
+    const modalDesc = document.getElementById("modalDesc");
+    let isClosing = false;
 
-  frame.style.width = `${event.data.ancho}px`;
-  frame.style.height = `${event.data.alto}px`;
+    function cerrarModal() {
+      if (!modal.classList.contains("is-visible") || isClosing) return;
+      isClosing = true;
+
+      if (activeOriginCard && modalCard) {
+        const originRect = activeOriginCard.getBoundingClientRect();
+        const destRect = modalCard.getBoundingClientRect();
+
+        const deltaX =
+          originRect.left +
+          originRect.width / 2 -
+          (destRect.left + destRect.width / 2);
+        const deltaY =
+          originRect.top +
+          originRect.height / 2 -
+          (destRect.top + destRect.height / 2);
+        const scaleX = originRect.width / destRect.width;
+        const scaleY = originRect.height / destRect.height;
+
+        if (modalBackdrop) {
+          modalBackdrop.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: 500,
+            easing: "ease",
+            fill: "forwards",
+          });
+        }
+
+        modalCard.getAnimations().forEach((anim) => anim.cancel());
+
+        const duracion = 500;
+
+        const closeAnim = modalCard.animate(
+          [
+            {
+              transform: `translate(0px, 0px) scale(1, 1) perspective(1200px) rotateY(0deg)`,
+              opacity: 1,
+              offset: 0,
+            },
+            {
+              transform: `translate(${deltaX * 0.6}px, ${deltaY * 0.6}px) scale(${1 - (1 - scaleX) * 0.6}, ${1 - (1 - scaleY) * 0.6}) perspective(1200px) rotateY(220deg)`,
+              opacity: 1,
+              offset: 0.55,
+            },
+            {
+              transform: `translate(${deltaX}px, ${deltaY}px) scale(${scaleX}, ${scaleY}) perspective(1200px) rotateY(360deg)`,
+              opacity: 0,
+              offset: 1,
+            },
+          ],
+          {
+            duration: 500,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            fill: "forwards",
+          },
+        );
+
+        setTimeout(() => {
+          if (activeOriginCard) {
+            activeOriginCard.style.visibility = "visible";
+          }
+        }, 280);
+
+        setTimeout(() => {
+          if (!isClosing) return;
+          if (modalDesc) modalDesc.style.display = "";
+          if (modalClose) modalClose.style.display = "none";
+        }, duracion * 0.45);
+
+        closeAnim.onfinish = () => {
+          modal.classList.remove("is-visible");
+          modal.setAttribute("aria-hidden", "true");
+          modalCard.style.opacity = "0";
+          modalCard.getAnimations().forEach((anim) => anim.cancel());
+
+          if (modalBackdrop) {
+            modalBackdrop.getAnimations().forEach((anim) => anim.cancel());
+          }
+          if (modalDesc) modalDesc.style.display = "";
+          if (modalClose) modalClose.style.display = "";
+
+          if (activeOriginCard) {
+            activeOriginCard.style.visibility = "visible";
+            activeOriginCard = null;
+          }
+
+          requestAnimationFrame(() => {
+            modalCard.style.opacity = "";
+            if (wheel) wheel.classList.remove("is-paused");
+            isClosing = false;
+          });
+        };
+      } else {
+        modal.classList.remove("is-visible");
+        modal.setAttribute("aria-hidden", "true");
+        if (wheel) wheel.classList.remove("is-paused");
+        isClosing = false;
+      }
+    }
+
+    if (modalClose) modalClose.addEventListener("click", cerrarModal);
+    if (modalBackdrop) modalBackdrop.addEventListener("click", cerrarModal);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("is-visible")) {
+        cerrarModal();
+      }
+    });
+  }
 });
