@@ -40,7 +40,6 @@
         }, 980);
       });
     });
-    // Despliegue de las tarjetas en la cara privada
     const recortesPrivados = document.querySelectorAll(
       ".recorte-priv-1, .recorte-priv-2",
     );
@@ -50,7 +49,6 @@
         e.stopPropagation();
         const yaAbierta = tarjeta.classList.contains("is-open");
 
-        // Cierra todas para que solo haya una desplegada a la vez
         recortesPrivados.forEach((t) => t.classList.remove("is-open"));
 
         if (!yaAbierta) {
@@ -59,7 +57,6 @@
       });
     });
 
-    // Si haces clic en el fondo de la mesa oscura, se cierra la tarjeta abierta
     privada.addEventListener("click", () => {
       recortesPrivados.forEach((t) => t.classList.remove("is-open"));
     });
