@@ -1,8 +1,9 @@
 /* =========================================================================
-   2. PERFILES
+   1. PERFILES
    ========================================================================= */
 const RELATIONS_DATA = [
-  /*{
+  /*
+  {
     name: "[Nombre Personaje 1]",
     role: "[Ocupación]",
     status: "[Estado]",
@@ -12,9 +13,8 @@ const RELATIONS_DATA = [
       { label: "Alias", value: "[Apodo o clave]" },
       { label: "Trato", value: "[Cordial / Protector]" },
     ],
-    summary:
-      "[...]",
-  } ,
+    summary: "[...]",
+  },
   {
     name: "[Nombre Personaje 2]",
     role: "[Ocupación]",
@@ -25,8 +25,7 @@ const RELATIONS_DATA = [
       { label: "Alias", value: "[Apodo]" },
       { label: "Riesgo", value: "[Alto]" },
     ],
-    summary:
-      "[...]",
+    summary: "[...]",
   },*/
 ];
 
