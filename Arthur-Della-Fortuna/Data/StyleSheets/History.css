@@ -8,9 +8,11 @@
 html,
 body {
     width: 100%;
-    min-width: 0;
+    height: 100%;
     margin: 0;
-    overflow-x: hidden;
+    padding: 0;
+    overflow: hidden;
+    background: #15120f;
 }
 
 .is-hidden {
@@ -30,10 +32,10 @@ body {
     --ink: #221b15;
 
     width: 100%;
-    max-width: 870px;
-    min-width: 0;
-    margin: 0 auto;
-    padding: 0.6rem 0.85rem;
+    height: 100%;
+    margin: 0;
+    padding: 0.65rem;
+    display: flex;
     color: #f3ead8;
     background:
         radial-gradient(ellipse at 50% 20%, #3d2822 0, transparent 60%),
@@ -42,11 +44,13 @@ body {
 
 .book-stage {
     position: relative;
+    flex: 1;
     display: grid;
     place-items: center;
     width: 100%;
-    min-height: 510px;
+    height: 100%;
     padding: 0.9rem;
+    overflow: hidden;
     border: 1px solid var(--gold-dim);
     background:
         radial-gradient(circle at 50% 50%, #2d201a 0, #181310 75%),
@@ -166,7 +170,6 @@ body {
 .book-open {
     width: 100%;
     max-width: 680px;
-    animation: fadeInBook 0.28s ease-out;
 }
 
 @keyframes fadeInBook {
@@ -455,7 +458,6 @@ body {
     transform: rotate(-32deg);
 }
 
-/* Índice del libro */
 .book-toc {
     padding-top: 0.5rem;
 }
