@@ -670,8 +670,10 @@ function openBook() {
     paginateAllChapters();
     currentSpread = 0;
     renderSpread("next", false);
+    ajustarEscalaLibro();
   }, 260);
 }
+
 function closeBook() {
   isBookOpen = false;
   bookOpen.classList.add("is-hidden");
@@ -742,3 +744,33 @@ chapterTextRight.addEventListener("click", function (e) {
     goToSpread(target);
   }
 });
+
+const historyBoard = document.querySelector(".history-board");
+
+const bookStage = document.querySelector(".book-stage");
+
+function ajustarEscalaLibro() {
+  if (!bookStage) return;
+  const anchoStage = bookStage.clientWidth - 24;
+  const altoStage = bookStage.clientHeight - 24;
+  if (anchoStage <= 0 || altoStage <= 0) return;
+
+  if (bookCover && !bookCover.classList.contains("is-hidden")) {
+    const escalaPortada = Math.min(anchoStage / 350, altoStage / 460) * 0.9;
+    bookCover.style.transform = `scale(${escalaPortada})`;
+  }
+
+  if (bookOpen && !bookOpen.classList.contains("is-hidden")) {
+    const escalaLibro = Math.min(anchoStage / 680, altoStage / 475) * 0.9;
+    bookOpen.style.transform = `scale(${escalaLibro})`;
+  }
+}
+
+if (typeof ResizeObserver !== "undefined" && bookStage) {
+  const observadorIframe = new ResizeObserver(ajustarEscalaLibro);
+  observadorIframe.observe(bookStage);
+}
+
+window.addEventListener("resize", ajustarEscalaLibro);
+window.addEventListener("load", ajustarEscalaLibro);
+ajustarEscalaLibro();
