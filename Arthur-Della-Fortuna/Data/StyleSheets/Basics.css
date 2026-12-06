@@ -1,0 +1,656 @@
+/* =========================================================
+   1. RESET, SCROLLBAR Y BASE
+   ========================================================= */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #d6b46d #15120f;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #15120f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9e7d4b;
+  border-radius: 999px;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  color: #e9dfca;
+  background-color: #15120f;
+  background-image:
+    repeating-linear-gradient(-45deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 2px,
+      transparent 2px,
+      transparent 8px),
+    radial-gradient(circle at 50% 42%, #3d2822 0%, #261b16 46%, #15120f 92%);
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   2. CONTENEDOR MESA
+   ========================================================= */
+.mesa-casino {
+  position: relative;
+  width: min(100%, 820px);
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dorso-carta {
+  position: absolute;
+  width: 112px;
+  height: 158px;
+  border-radius: 10px;
+  background-color: #6e2925;
+  background-image:
+    repeating-linear-gradient(45deg,
+      rgba(214, 180, 109, 0.24) 0px,
+      rgba(214, 180, 109, 0.24) 2px,
+      transparent 2px,
+      transparent 8px),
+    repeating-linear-gradient(-45deg,
+      rgba(214, 180, 109, 0.24) 0px,
+      rgba(214, 180, 109, 0.24) 2px,
+      transparent 2px,
+      transparent 8px);
+  border: 3px solid #d6b46d;
+  outline: 1px solid #15120f;
+  outline-offset: -6px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.85);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.dorso-1 {
+  top: 22px;
+  left: -20px;
+  transform: rotate(-17deg);
+}
+
+.dorso-2 {
+  bottom: 24px;
+  right: -20px;
+  transform: rotate(16deg);
+}
+
+.dorso-3 {
+  top: 64px;
+  left: -28px;
+  transform: rotate(-28deg);
+  opacity: 0.78;
+}
+
+.ficha-pila {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  padding: 5px;
+  box-shadow:
+    0 5px 0 #120f0c,
+    0 9px 0 #8f6e3e,
+    0 16px 26px rgba(0, 0, 0, 0.9);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ficha-izq {
+  bottom: 10px;
+  left: -16px;
+  background: #6e2925;
+  border: 4px dashed #e9dfca;
+  transform: rotate(-14deg);
+}
+
+.ficha-der {
+  top: 12px;
+  right: -16px;
+  background: #1c1814;
+  border: 4px dashed #d6b46d;
+  transform: rotate(18deg);
+}
+
+.ficha-cara {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1.5px solid #d6b46d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #f2d99d;
+}
+
+.ficha-cara small {
+  margin-top: 2px;
+}
+
+.dados-casino {
+  position: absolute;
+  bottom: -6px;
+  left: 58px;
+  z-index: 4;
+  display: flex;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.dado {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #ebe1cd, #c7b594);
+  border: 1px solid #9e7d4b;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.85);
+  padding: 4px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+}
+
+.dado span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #1a1511;
+  place-self: center;
+}
+
+.dado-1 {
+  transform: rotate(-12deg);
+}
+
+.dado-1 span:nth-child(1) {
+  grid-area: 1 / 1;
+}
+
+.dado-1 span:nth-child(2) {
+  grid-area: 1 / 3;
+}
+
+.dado-1 span:nth-child(3) {
+  grid-area: 2 / 2;
+  background: #742b26;
+}
+
+.dado-1 span:nth-child(4) {
+  grid-area: 3 / 1;
+}
+
+.dado-1 span:nth-child(5) {
+  grid-area: 3 / 3;
+}
+
+.dado-2 {
+  transform: rotate(19deg) translateY(-3px);
+}
+
+.dado-2 span:nth-child(1) {
+  grid-area: 1 / 1;
+}
+
+.dado-2 span:nth-child(2) {
+  grid-area: 2 / 2;
+  background: #742b26;
+}
+
+.dado-2 span:nth-child(3) {
+  grid-area: 3 / 3;
+}
+
+/* =========================================================
+   3. NAIPE MAESTRO Y CABECERA
+   ========================================================= */
+.naipe-maestro {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 520px;
+  padding: 11px;
+  border-radius: 16px;
+  background:
+    repeating-linear-gradient(45deg,
+      rgba(214, 180, 109, 0.025) 0px,
+      rgba(214, 180, 109, 0.025) 1px,
+      transparent 1px,
+      transparent 7px),
+    radial-gradient(circle at 30% 20%, #2b221b 0%, #1c1814 55%, #14100d 100%);
+  border: 2px solid #d6b46d;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.92),
+    inset 0 0 36px rgba(0, 0, 0, 0.75);
+  display: flex;
+}
+
+.indice-carta {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 6px;
+  background: #171310;
+  border: 1px solid #d6b46d;
+  border-radius: 6px;
+  color: #f2d99d;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.7);
+  user-select: none;
+}
+
+.indice-sup {
+  top: 7px;
+  left: 7px;
+}
+
+.indice-inf {
+  bottom: 7px;
+  right: 7px;
+  transform: rotate(180deg);
+}
+
+
+.indice-carta .palo {
+  color: #d6b46d;
+}
+
+.marco-interior {
+  flex: 1;
+  border: 1.5px solid #d6b46d;
+  outline: 1px solid #742b26;
+  outline-offset: -5px;
+  border-radius: 10px;
+  padding: 11px 22px 11px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(21, 18, 15, 0.35);
+}
+
+.cabecera-naipe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 6px 14px;
+  background: linear-gradient(90deg, transparent, #4f1f1c 16%, #742b26 50%, #4f1f1c 84%, transparent);
+  border-top: 1px solid #9e7d4b66;
+  border-bottom: 1px solid #9e7d4b66;
+  color: #f2d99d;
+}
+
+.cabecera-naipe h1 {
+  margin: 0;
+}
+
+.ornamento {
+  color: #d6b46d;
+  letter-spacing: 0.15em;
+}
+
+/* =========================================================
+   4. ESTRUCTURA INTERIOR Y RETRATOS
+   ========================================================= */
+.contenido-naipe {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 242px 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.zona-retratos {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.carta-retrato {
+  position: relative;
+  margin: 0;
+  padding: 9px 9px 27px;
+  background: linear-gradient(160deg, #261f19 0%, #171310 100%);
+  border: 2px solid #d6b46d;
+  outline: 1px solid #742b26;
+  outline-offset: -4px;
+  border-radius: 10px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.85);
+  transform: rotate(-1deg);
+}
+
+.esquina-figura {
+  position: absolute;
+  color: #f2d99d;
+  background: #4f1f1c;
+  border: 1px solid #d6b46d;
+  padding: 1px 4px;
+  border-radius: 3px;
+  z-index: 2;
+}
+
+.esquina-figura.sup {
+  top: 5px;
+  left: 6px;
+}
+
+.esquina-figura.inf {
+  bottom: 23px;
+  right: 6px;
+  transform: rotate(180deg);
+}
+
+.carta-retrato img {
+  display: block;
+  width: 100%;
+  height: 252px;
+  object-fit: cover;
+  border: 1px solid #9e7d4b88;
+  border-radius: 4px;
+  background: #120f0c;
+}
+
+.carta-retrato figcaption {
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #f2d99d;
+}
+
+.abanico-detalles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 0 2px;
+}
+
+.mini-carta {
+  position: relative;
+  margin: 0;
+  padding: 4px;
+  background: #1c1814;
+  border: 1.5px solid #d6b46d;
+  outline: 1px solid #6e2925;
+  outline-offset: -2.5px;
+  border-radius: 6px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.8);
+}
+
+.carta-1 {
+  transform: rotate(-5deg) translateY(3px);
+}
+
+.carta-2 {
+  transform: rotate(0deg) translateY(-2px);
+  z-index: 2;
+}
+
+.carta-3 {
+  transform: rotate(5deg) translateY(3px);
+}
+
+.carta-extra {
+  transform: rotate(2.5deg);
+}
+
+
+.mini-carta img {
+  display: block;
+  width: 100%;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 3px;
+  background: #120f0c;
+}
+
+/* =========================================================
+   5. ZONA DE DATOS Y REJILLA DE APUESTAS
+   ========================================================= */
+.zona-datos {
+  position: relative;
+  z-index: 9999;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.marca-palo {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(214, 180, 109, 0.05);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.fila-superior-datos {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 84px;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.placa-titular {
+  padding: 8px 13px;
+  background: linear-gradient(135deg, #4f1f1c 0%, #241714 65%, #15120f 100%);
+  border: 1.5px solid #d6b46d;
+  border-radius: 6px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.nombre-titular {
+  margin: 2px 0;
+  color: #f2d99d;
+}
+
+.sub-placa {
+  letter-spacing: 0.14em;
+  color: #e9dfca;
+  opacity: 0.72;
+}
+
+.etiqueta-casino {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #d6b46d;
+}
+
+.palo-burdeos {
+  color: #c9524a;
+}
+
+.palo-oro {
+  color: #f2d99d;
+}
+
+.rejilla-apuestas {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.casilla-dato {
+  padding: 6px 9px;
+  background: rgba(21, 18, 15, 0.75);
+  border: 1px solid #9e7d4b66;
+  border-radius: 5px;
+  box-shadow: inset 0 1px 0 rgba(242, 217, 157, 0.08);
+}
+
+.casilla-maldicion {
+  border-color: #b78e4e88;
+}
+
+.casilla-maldicion .valor-dato {
+  color: #f2d99d;
+}
+
+.casilla-ancha {
+  grid-column: 1 / -1;
+}
+
+.valor-dato {
+  margin: 2px 0 0;
+  color: #ebe1cd;
+  overflow-wrap: anywhere;
+}
+
+.texto-largo {
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+/* =========================================================
+6. CARTAS VOLTEABLES 
+========================================================= */
+.carta-flip {
+  perspective: 1000px;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  z-index: 1;
+}
+
+.carta-flip.volteada {
+  z-index: 9999 !important;
+}
+
+.carta-interior {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.carta-flip.volteada .carta-interior {
+  transform: rotateY(180deg) translateZ(50px);
+}
+
+.cara-frente,
+.cara-dorso {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  margin: 0;
+}
+
+.cara-frente {
+  position: relative;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+.cara-dorso {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  transform: rotateY(180deg);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 1);
+  background: linear-gradient(135deg, rgba(110, 41, 37, 1), rgba(21, 18, 15, 1));
+}
+
+/* =========================================================
+7. PIE DEL NAIPE, LACRE Y FIRMA
+========================================================= */
+.pie-naipe {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 5px;
+  border-top: 1px solid #9e7d4b66;
+}
+
+.lacre-casino {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #8c352f 0%, #6e2925 65%, #4f1f1c 100%);
+  border: 2px solid #d6b46d;
+  box-shadow:
+    0 4px 9px rgba(0, 0, 0, 0.7),
+    inset 0 0 0 2px rgba(21, 18, 15, 0.55);
+  display: grid;
+  place-items: center;
+  color: #f2d99d;
+  flex-shrink: 0;
+}
+
+.mini-ficha-sello {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px dashed #d6b46d;
+  background: #1c1814;
+  color: #d6b46d;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.firma-jugador {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.firma-jugador .trazo {
+  color: #f2d99d;
+  padding: 0 10px 2px;
+  border-bottom: 1px solid #9e7d4b88;
+  min-width: 170px;
+  text-align: center;
+  transform: none;
+}
+
+
+.firma-jugador small {
+  color: #d6b46d;
+  opacity: 0.78;
+  margin-top: 2px;
+}

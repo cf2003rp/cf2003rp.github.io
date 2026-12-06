@@ -1,0 +1,757 @@
+@import url('https://googleapis.com');
+/* =========================================================
+   IMPORTACIÓN DE FUENTES DE GOOGLE FONTS
+   ========================================================= */
+
+:root {
+  --fuente-titulo: 'Cinzel', Georgia, serif;
+  --fuente-cuerpo: 'Cormorant Garamond', Georgia, serif;
+  --fuente-sello: 'Montserrat', Arial, sans-serif;
+  --fuente-firma: 'Pinyon Script', cursive;
+  --fuente-firma2: 'Monsieur La Doulaise', cursive;
+  --fuente-libro: 'Special Elite', 'Courier New', monospace;
+}
+
+/* =========================================================
+   0. ESTILOS BASE GLOBALES (COMUNES A TODA LA WEB)
+   ========================================================= */
+body {
+  font-family: var(--fuente-cuerpo) !important;
+  font-size: 16px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulo) !important;
+  letter-spacing: 0.05em;
+}
+
+p,
+blockquote {
+  font-family: var(--fuente-cuerpo) !important;
+  font-size: 1.04rem;
+  line-height: 1.42;
+}
+
+blockquote {
+  font-style: italic;
+  font-size: 1.08rem;
+}
+
+figcaption {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-style: italic !important;
+  font-size: 0.76rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em !important;
+}
+
+button {
+  font-family: var(--fuente-sello) !important;
+}
+
+/* =========================================================
+   1. PÁGINA PRINCIPAL (INDEX.CSS)
+   ========================================================= */
+.pagina h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem) !important;
+  letter-spacing: 0.08em !important;
+}
+
+.pagina .subtitulo {
+  font-family: var(--fuente-sello) !important;
+  letter-spacing: 0.15em !important;
+  text-transform: uppercase !important;
+}
+
+.moneda {
+  font-family: var(--fuente-titulo) !important;
+  font-weight: 700 !important;
+  font-size: clamp(14px, 1.6vw, 18px) !important;
+  line-height: 1.1 !important;
+}
+
+.pagina.vista-seccion .zona-monedas .moneda {
+  font-size: clamp(12px, 1.8vh, 17px) !important;
+}
+
+.creditos {
+  font-family: var(--fuente-sello) !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.12em !important;
+}
+
+.volver,
+.volver-creditos {
+  font-family: var(--fuente-sello) !important;
+  font-size: 1rem !important;
+}
+
+/* =========================================================
+   2. SUBPÁGINA 1: FICHA DE PERSONAJE (NAIPE MAESTRO)
+   ========================================================= */
+.arco-tapete span {
+  font-family: var(--fuente-sello) !important;
+  font-size: 0.54rem !important;
+  letter-spacing: 0.22em !important;
+}
+
+.ficha-cara span {
+  font-size: 1.2rem !important;
+}
+
+.ficha-cara small {
+  font-family: var(--fuente-sello) !important;
+  font-size: 0.5rem !important;
+  letter-spacing: 0.14em !important;
+}
+
+.indice-carta {
+  line-height: 0.95 !important;
+}
+
+.indice-carta .letra {
+  font-size: 1.02rem !important;
+  font-weight: 700 !important;
+}
+
+.indice-carta .palo {
+  font-size: 0.92rem !important;
+}
+
+.cabecera-naipe h1 {
+  font-family: var(--fuente-sello) !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+}
+
+.ornamento {
+  font-size: 0.82rem !important;
+  letter-spacing: 0.15em !important;
+}
+
+.esquina-figura {
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+}
+
+.marca-palo {
+  font-size: 11.5rem !important;
+}
+
+.nombre-titular {
+  font-family: var(--fuente-titulo) !important;
+  font-size: 1.24rem !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+}
+
+.sub-placa {
+  font-family: var(--fuente-sello) !important;
+  font-size: 0.5rem !important;
+  letter-spacing: 0.14em !important;
+}
+
+.indice-extra {
+  font-size: 0.58rem !important;
+  font-weight: 700 !important;
+}
+
+.etiqueta-casino {
+  font-family: var(--fuente-sello) !important;
+  font-size: 0.56rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.13em !important;
+  text-transform: uppercase !important;
+}
+
+.etiqueta-casino i {
+  font-style: normal !important;
+  font-size: 0.76rem !important;
+}
+
+.valor-dato {
+  font-family: var(--fuente-cuerpo) !important;
+  font-size: 0.92rem !important;
+  line-height: 1.22 !important;
+}
+
+.casilla-maldicion .valor-dato,
+.casilla-maldicion .texto-largo {
+  font-weight: 400 !important;
+}
+
+.texto-largo {
+  font-size: 0.9em !important;
+  line-height: 1.4 !important;
+  font-weight: 400 !important;
+}
+
+.lacre-casino {
+  font-size: 1.05rem !important;
+}
+
+.mini-ficha-sello {
+  font-size: 0.75rem !important;
+}
+
+.firma-jugador small {
+  font-family: var(--fuente-sello) !important;
+  font-size: 0.48rem !important;
+  letter-spacing: 0.13em !important;
+  text-transform: uppercase !important;
+}
+
+/* =========================================================
+   3. SUBPÁGINA 2: ARTHUR'S MIND (MIND.CSS)
+   ========================================================= */
+.arco-juego span {
+  font-family: var(--fuente-sello) !important;
+  font-size: 0.52rem !important;
+  letter-spacing: 0.22em !important;
+}
+
+.ecos-distorsion span {
+  font-family: var(--fuente-sello) !important;
+  font-size: 0.62rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.28em !important;
+}
+
+.naipe-mesa.naipe-oscura {
+  line-height: 0.95 !important;
+  font-weight: 700 !important;
+}
+
+.naipe-oscura span {
+  font-size: 0.92rem !important;
+}
+
+.naipe-oscura small {
+  font-size: 0.88rem !important;
+}
+
+.posavasos {
+  font-family: var(--fuente-sello) !important;
+  font-size: 0.65rem !important;
+  letter-spacing: 0.2em !important;
+}
+
+.ficha-mesa {
+  font-size: 0.95rem !important;
+}
+
+.ficha-mesa small {
+  font-family: var(--fuente-sello) !important;
+  font-size: 0.56rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+}
+
+.marco-mesa figcaption {
+  font-size: 0.72rem !important;
+}
+
+.sello-cara {
+  font-family: var(--fuente-sello) !important;
+  font-size: 0.56rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+}
+
+.cabecera-mesa h1 {
+  font-size: 1.5rem !important;
+  line-height: 1.15 !important;
+}
+
+.cabecera-mesa p {
+  font-size: 0.88rem !important;
+  font-style: italic !important;
+}
+
+.cab-privada h1 {
+  font-size: 1.45rem !important;
+}
+
+.cab-privada p {
+  font-size: 0.85rem !important;
+  line-height: 1.4 !important;
+}
+
+.cita-mesa {
+  font-style: italic !important;
+  font-size: 0.94rem !important;
+  line-height: 1.35 !important;
+}
+
+.cita-privada {
+  font-size: 0.87rem !important;
+  line-height: 1.32 !important;
+}
+
+.sub-recorte {
+  font-family: var(--fuente-sello) !important;
+  font-size: 0.52rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+}
+
+.recorte-mental h2 {
+  font-size: 1.02rem !important;
+}
+
+.recorte-mental p {
+  font-size: 0.87rem !important;
+  line-height: 1.44 !important;
+}
+
+.recorte-priv-1 h2,
+.recorte-priv-2 h2 {
+  font-size: 1.05rem !important;
+}
+
+.recorte-priv-1 p,
+.recorte-priv-2 p {
+  font-size: 0.87rem !important;
+  line-height: 1.44 !important;
+}
+
+/* =========================================================
+   4. SUBPÁGINA 3: DESCRIPCIÓN (COLLAGE)
+   ========================================================= */
+.description-overline,
+.description-stamp,
+.note-label,
+.collage-mark,
+.classified-stamp {
+  font-family: var(--fuente-sello) !important;
+  font-size: 0.65rem !important;
+  letter-spacing: 0.14em !important;
+}
+
+.description-header h1 {
+  font-size: 2.9rem !important;
+  font-weight: 400 !important;
+}
+
+.photo figcaption {
+  font-family: var(--fuente-cuerpo) !important;
+  font-style: italic !important;
+  font-size: 0.65rem !important;
+  letter-spacing: 0.04em !important;
+}
+
+.note p {
+  font-size: 0.77rem !important;
+  line-height: 1.45 !important;
+}
+
+.sticky-title {
+  font-family: "Courier New", monospace !important;
+  font-size: 0.64rem !important;
+  font-weight: 700 !important;
+}
+
+.sticky-note p {
+  font-style: italic !important;
+  font-size: 0.75rem !important;
+  line-height: 1.38 !important;
+}
+
+.clipping-head {
+  font-size: 0.56rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+}
+
+.news-clipping p {
+  font-size: 0.73rem !important;
+  line-height: 1.35 !important;
+}
+
+.classified-stamp {
+  font-weight: 700 !important;
+  letter-spacing: 0.2em !important;
+  font-size: 0.7rem !important;
+}
+
+.casino-receipt {
+  font-family: "Courier New", Courier, monospace !important;
+  font-size: 0.61rem !important;
+}
+
+.receipt-header,
+.receipt-barcode {
+  font-weight: 700 !important;
+}
+
+.receipt-barcode {
+  letter-spacing: 2px !important;
+}
+
+.card-corner {
+  font-size: 0.7rem !important;
+  line-height: 1 !important;
+  font-weight: 700 !important;
+}
+
+.card-center {
+  font-size: 1.65rem !important;
+}
+
+.casino-die {
+  font-size: 1.7rem !important;
+  line-height: 1 !important;
+}
+
+.casino-chip {
+  font-family: var(--fuente-sello) !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+}
+
+/* =========================================================
+   5. SUBPÁGINA 4: HISTORIA (LIBRO INTERACTIVO)
+   ========================================================= */
+.cover-seal,
+.book-indicator,
+.page-num,
+.toc-page {
+  font-family: var(--fuente-sello) !important;
+}
+
+.cover-seal,
+.btn-open-book,
+.book-close-btn,
+.book-indicator,
+.page-btn,
+.page-num {
+  font-size: 0.58rem !important;
+  letter-spacing: 0.13em !important;
+  text-transform: uppercase !important;
+}
+
+.cover-seal {
+  font-size: 0.56rem !important;
+}
+
+.btn-open-book {
+  font-size: 0.64rem !important;
+  font-weight: 700 !important;
+}
+
+.book-close-btn,
+.page-num {
+  font-size: 0.54rem !important;
+}
+
+.book-indicator,
+.page-btn {
+  font-weight: 700 !important;
+}
+
+.cover-title {
+  font-size: 1.65rem !important;
+  font-weight: 400 !important;
+  line-height: 1.25 !important;
+}
+
+.cover-subtitle {
+  font-style: italic !important;
+  font-size: 0.82rem !important;
+  line-height: 1.45 !important;
+}
+
+.cover-emblem {
+  font-size: 1.3rem !important;
+}
+
+.chapter-title {
+  font-size: 1.22rem !important;
+  font-weight: 400 !important;
+}
+
+.chapter-era,
+.photo-caption,
+.chapter-text,
+.chapter-text p,
+.toc-link {
+  font-family: var(--fuente-libro) !important;
+}
+
+.chapter-era {
+  font-size: 0.56rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.13em !important;
+  text-transform: uppercase !important;
+}
+
+.photo-caption {
+  font-style: normal !important;
+  font-size: 0.54rem !important;
+  letter-spacing: 0.13em !important;
+  text-transform: uppercase !important;
+}
+
+.taped-photo--inline .photo-caption {
+  font-size: 0.78rem !important;
+  line-height: 1.1 !important;
+}
+
+.chapter-text,
+.chapter-text p {
+  font-size: 0.8rem !important;
+  line-height: 1.49 !important;
+  letter-spacing: 0.4px !important;
+}
+
+.toc-link {
+  font-size: 0.95rem !important;
+}
+
+.toc-page {
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+}
+
+.btn-open-book,
+.book-indicator,
+.chapter-era,
+.toc-page,
+.page-btn {
+  font-weight: 700 !important;
+}
+
+.chapter-title,
+.cover-title,
+.chapter-text,
+.chapter-text p,
+.book-close-btn,
+.page-num {
+  font-weight: 400 !important;
+}
+
+/* =========================================================
+6. SUBPÁGINA 5: AFICIONES (RULETA Y MODAL)
+========================================================= */
+.hobbies-overline,
+.slot-number,
+.desk-tag {
+  font-family: var(--fuente-sello) !important;
+  font-size: 0.54rem !important;
+  letter-spacing: 0.13em !important;
+  text-transform: uppercase !important;
+}
+
+.hobbies-header h1 {
+  font-size: 1.65rem !important;
+  font-weight: 400 !important;
+}
+
+.slot-number {
+  font-size: 0.5rem !important;
+}
+
+.slot-card--ivory .slot-number,
+.desk-note--bl .desk-tag {
+  font-weight: 700 !important;
+}
+
+.slot-card h2 {
+  font-size: 0.78rem !important;
+  font-weight: 400 !important;
+  line-height: 1.15 !important;
+}
+
+.desk-tag {
+  font-size: 0.52rem !important;
+}
+
+.desk-note h3 {
+  font-size: 0.85rem !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+}
+
+.desk-note p {
+  font-size: 0.72rem !important;
+  line-height: 1.4 !important;
+}
+
+.mini-list {
+  font-size: 0.71rem !important;
+  line-height: 1.46 !important;
+}
+
+.subtle-chip {
+  font-size: 0.68rem !important;
+}
+
+.subtle-card {
+  font-size: 0.62rem !important;
+  font-weight: 700 !important;
+}
+
+/* Modal de carta grande */
+.hobby-modal__card .slot-number {
+  font-size: 0.9rem !important;
+  letter-spacing: 0.16em !important;
+}
+
+.hobby-modal__card p {
+  font-size: 1rem !important;
+  line-height: 1.65 !important;
+}
+
+.hobby-modal__close {
+  font-size: 1.25rem !important;
+}
+
+/* =========================================================
+7. SUBPÁGINA 6: RELACIONES (TRAGAPERRAS Y EXPEDIENTE)
+========================================================= */
+.relations-overline,
+.marquee-title,
+.reel-tag,
+.dossier-counter,
+.dossier-badge,
+.dossier-role,
+.meta-pill {
+  font-family: var(--fuente-sello) !important;
+}
+
+.relations-overline,
+.marquee-title,
+.reel-tag,
+.dossier-counter,
+.dossier-badge,
+.dossier-role {
+  font-size: 0.58rem !important;
+  letter-spacing: 0.13em !important;
+  text-transform: uppercase !important;
+}
+
+.relations-header h1 {
+  font-size: 1.72rem !important;
+  font-weight: 400 !important;
+}
+
+.marquee-title {
+  font-size: 0.6rem !important;
+  font-weight: 700 !important;
+}
+
+.marquee-bulb {
+  font-size: 0.65rem !important;
+}
+
+.reel-nav {
+  font-size: 0.85rem !important;
+}
+
+.reel-name {
+  font-size: 0.78rem !important;
+}
+
+.reel-tag {
+  font-size: 0.5rem !important;
+  font-weight: 700 !important;
+}
+
+.dossier-counter {
+  font-weight: 700 !important;
+}
+
+.dossier-badge {
+  font-size: 0.52rem !important;
+  font-weight: 700 !important;
+}
+
+.dossier-heading h2 {
+  font-size: 1.08rem !important;
+  font-weight: 400 !important;
+}
+
+.dossier-role {
+  font-size: 0.56rem !important;
+}
+
+.meta-pill {
+  font-size: 0.7rem !important;
+}
+
+.meta-pill strong {
+  font-weight: 600 !important;
+}
+
+.dossier-summary {
+  font-size: 0.85rem !important;
+  line-height: 1.42 !important;
+}
+
+/* =========================================================
+   8. SUBPÁGINA 7: CRÉDITOS (REGISTRO DE ARCHIVOS)
+   ========================================================= */
+.credits-overline,
+.credits-stamp,
+.credit-tag,
+.credit-link {
+  font-family: var(--fuente-sello) !important;
+  letter-spacing: 0.13em !important;
+  text-transform: uppercase !important;
+}
+
+.credits-overline {
+  font-size: 0.6rem !important;
+}
+
+.credits-header h1 {
+  font-size: 2.1rem !important;
+  font-weight: 400 !important;
+}
+
+.credits-stamp {
+  font-size: 0.58rem !important;
+  font-weight: 700 !important;
+}
+
+.credits-intro {
+  font-style: italic !important;
+  font-size: 0.96rem !important;
+  line-height: 1.45 !important;
+}
+
+.credit-tag {
+  font-size: 0.52rem !important;
+  font-weight: 700 !important;
+}
+
+.credit-info h2 {
+  font-size: 1.02rem !important;
+  font-weight: 400 !important;
+}
+
+.credit-info p {
+  font-size: 0.84rem !important;
+  line-height: 1.38 !important;
+}
+
+.credit-link {
+  font-size: 0.54rem !important;
+  font-weight: 700 !important;
+}
+
+.footer-suit {
+  font-size: 0.85rem !important;
+  letter-spacing: 0.25em !important;
+}
+
+.credits-footer p {
+  font-size: 0.78rem !important;
+}
