@@ -6,6 +6,7 @@
 }
 
 html {
+  zoom: 1.48;
   scrollbar-width: thin;
   scrollbar-color: #b77b20 #15120e;
 }
