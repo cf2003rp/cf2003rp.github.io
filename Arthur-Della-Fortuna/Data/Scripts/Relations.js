@@ -2,19 +2,16 @@
    1. PERFILES
    ========================================================================= */
 const RELATIONS_DATA = [
-  /*
   {
-    name: "[Nombre Personaje 1]",
-    role: "[Ocupación]",
-    status: "[Estado]",
+    name: "Enzo Barone Della Fortuna",
+    role: "Cabeza del clan",
+    status: "Líder",
     statusType: "ally", // Color etiqueta: "ally" (dorado), "rival" (burdeos), "neutral" (marfil)  -> css para añadir otras .tag--ally
-    image: "../Images/relacion-1.jpg",
-    details: [
-      { label: "Alias", value: "[Apodo o clave]" },
-      { label: "Trato", value: "[Cordial / Protector]" },
-    ],
-    summary: "[...]",
-  },
+    image: "../Images/relationsEnzo.jpg",
+    details: [{ label: "Trato", value: "Respeto" }],
+    summary:
+      "Esta agradecido con él por adoptarlo y permitirle manejar uno de los casinos del clan. Le tiene un profundo respeto.",
+  },/*
   {
     name: "[Nombre Personaje 2]",
     role: "[Ocupación]",
